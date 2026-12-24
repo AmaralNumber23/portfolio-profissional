@@ -1,0 +1,14 @@
+/* Refinamento progressivo, sem alterar os temas sazonais. */
+#projetos .project-card{min-width:0;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+#projetos .project-card:focus-within{outline:2px solid #36cfe0;outline-offset:3px}
+#projetos .project-body{padding:clamp(16px,2vw,28px)}
+#projetos .project-body details{margin-top:16px;padding-top:12px;border-top:1px solid #8994bb44}
+#projetos .project-body summary{cursor:pointer;font-weight:600}
+#projetos .project-search{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}
+#projetos .project-search input{font:inherit;color:inherit;background:transparent;border:1px solid #8994bb88;border-radius:12px;padding:12px;min-width:0;flex:1 1 220px}
+#projetos .project-search output{font-size:.85rem}
+#projetos .project-card[hidden]{display:none!important}
+#contato .btn{margin:5px;max-width:100%;overflow-wrap:anywhere}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#projetos .project-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px #0003}}
+@media(prefers-reduced-motion:reduce){#projetos .project-card{transition:none}}
+@media print{.project-search,.project-preview{display:none!important}}
