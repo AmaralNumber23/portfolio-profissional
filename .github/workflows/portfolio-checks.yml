@@ -45,3 +45,36 @@ jobs:
             assert.equal(+datasDoAno(year).find(x=>x.t==='Dia do Programador').d,+new Date(year,0,255));
           }
           JS
+      - name: Browser smoke tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const width of [375,768,1440]){
+                const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                await page.route('https://**/*',route=>route.abort());
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                await page.locator('#sobre h1').waitFor();
+                await page.locator('#quick-nav').click();
+                assert(await page.locator('#quick-dialog').evaluate(d=>d.open));
+                await page.keyboard.press('Escape');
+                await page.locator('#cal-today').click();
+                assert((await page.locator('#cal-result').textContent()).trim());
+                await page.locator('#idioma').click();
+                assert((await page.locator('html').getAttribute('lang')).startsWith('en'));
+                assert.deepEqual(errors,[]);
+                const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+                console.log({width,overflow});
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
