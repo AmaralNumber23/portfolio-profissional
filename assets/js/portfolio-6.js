@@ -1,0 +1,1 @@
+document.querySelectorAll('img.foto').forEach(img=>{const fallback=()=>{img.hidden=true;img.style.display='none'};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();img.loading='lazy'});
