@@ -15,16 +15,13 @@ function tema(h){const a=h.getFullYear(),m=h.getMonth()+1,d=h.getDate(),n=m*100+
 if(ANIVERSARIO&&m===ANIVERSARIO[0]&&d===ANIVERSARIO[1])return['Hoje é aniversário do Luis Gustavo!','🎂🎈🎉'];
 if(n===501)return['Dia do Trabalho','⚙️🛠️'];
 if(n===907)return['Independência do Brasil','🇧🇷✨'];
-if(n>=1201&&n<=1226)return['Feliz Natal!','❄️🎄🎁⭐'];
-if(n>=1227||n<=106)return['Feliz Ano Novo!','🎆✨🥂🎇'];
-if(entre(mais(P,-51),mais(P,-46)))return['É Carnaval!','🎭🎊🎉'];
-if(entre(mais(P,-7),P))return['Feliz Páscoa!','🐰🥚🌷'];
-if(m===6)return['Temporada de festa junina','🌽🔥🎏'];
-if(n>=1025&&n<=1031)return['Halloween','🎃🦇👻'];
-if(n>=1221||n<320)return['É verão','☀️🌴'];
-if(n<621)return['É outono','🍂🍁'];
-if(n<922)return['É inverno','❄️🧣'];
-return['É primavera','🌸🌼🦋']}
+if(n>=1224&&n<=1225)return['Feliz Natal!','❄️🎄🎁⭐'];
+if(n===1231||n===101)return['Feliz Ano Novo!','🎆✨🥂🎇'];
+if(entre(mais(P,-50),mais(P,-47)))return['É Carnaval!','🎭🎊🎉'];
+if(n===(P.getMonth()+1)*100+P.getDate())return['Feliz Páscoa!','🐰🥚🌷'];
+if(n===624)return['Temporada de festa junina','🌽🔥🎏'];
+if(n===1031)return['Halloween','🎃🦇👻'];
+const evento=datasDoAno(a).find(x=>+x.d===+h);return evento?[evento.t,'']:['Portfólio profissional','']}
 const agora=()=>{const[a,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()).split('-').map(Number);return new Date(a,m-1,d)};
 let hoje,ver;
 const $=i=>document.getElementById(i);
@@ -37,7 +34,7 @@ function atualizar(){const n=agora();if(+n===+hoje)return;hoje=n;ver=new Date(n.
 const[texto,icones]=tema(hoje),E=[...new Intl.Segmenter().segment(icones)].map(x=>x.segment);
 const doDia=datasDoAno(hoje.getFullYear()).filter(x=>+x.d===+hoje).map(x=>x.t);
 $('faixa').textContent=texto+(doDia.length?' · Hoje: '+doDia.join(', '):'');
-$('enfeites').innerHTML=Array.from({length:16},(_,i)=>'<span style="left:'+(i*6.3)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+E[i%E.length]+'</span>').join('');
+$('enfeites').innerHTML=Array.from({length:E.length?16:0},(_,i)=>'<span style="left:'+(i*6.3)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+(E[i%E.length]||'')+'</span>').join('');
 const prox=[...datasDoAno(hoje.getFullYear()),...datasDoAno(hoje.getFullYear()+1)].find(x=>x.d>hoje),faltam=Math.round((prox.d-hoje)/864e5);
 $('proxima').textContent='Próxima data: '+prox.t+(faltam===1?', amanhã':', em '+faltam+' dias');
 efeitos(texto);calendario()}
