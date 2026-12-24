@@ -23,6 +23,7 @@ if(n===624)return['Temporada de festa junina','🌽🔥🎏'];
 if(n===1031)return['Halloween','🎃🦇👻'];
 const evento=datasDoAno(a).find(x=>+x.d===+h);return evento?[evento.t,'']:['Portfólio profissional','']}
 const agora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return new Date(+p.year,+p.month-1,+p.day)};
+const segmentar=s=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):Array.from(s);
 let hoje,ver,selecionada;
 const $=i=>document.getElementById(i);
 function calendario(){const a=ver.getFullYear(),m=ver.getMonth(),L=datasDoAno(a).filter(x=>x.d.getMonth()===m);
@@ -31,7 +32,7 @@ let h=['D','S','T','Q','Q','S','S'].map(x=>'<b>'+x+'</b>').join('')+'<span></spa
 for(let d=1;d<=new Date(a,m+1,0).getDate();d++){const k=new Date(a,m,d);h+='<button type="button" data-dia="'+d+'" aria-label="'+k.toLocaleDateString('pt-BR',{dateStyle:'full'})+'" aria-pressed="'+(+k===+selecionada)+'" class="'+(+k===+hoje?'hoje':L.some(x=>+x.d===+k)?'marca':'')+'">'+d+'</button>'}
 $('dias').innerHTML=h;$('datas').innerHTML=L.map(x=>'<p><b>'+x.d.getDate()+'</b> · '+x.t+' ('+x.f+')</p>').join('')||'<p>Nenhuma data especial cadastrada neste mês.</p>'}
 function atualizar(){const n=agora();if(+n===+hoje)return;hoje=n;ver=new Date(n.getFullYear(),n.getMonth(),1);
-const[texto,icones]=tema(hoje),E=[...new Intl.Segmenter().segment(icones)].map(x=>x.segment);
+$('previa').value='';const[texto,icones]=tema(hoje),E=segmentar(icones);
 const doDia=datasDoAno(hoje.getFullYear()).filter(x=>+x.d===+hoje).map(x=>x.t);
 $('faixa').textContent=texto+(doDia.length?' · Hoje: '+doDia.join(', '):'');
 $('enfeites').innerHTML=Array.from({length:E.length?16:0},(_,i)=>'<span style="left:'+(i*6.3)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+(E[i%E.length]||'')+'</span>').join('');
@@ -39,7 +40,7 @@ const prox=[...datasDoAno(hoje.getFullYear()),...datasDoAno(hoje.getFullYear()+1
 $('proxima').textContent='Próxima data: '+prox.t+(faltam===1?', amanhã':', em '+faltam+' dias');
 efeitos(texto);calendario()}
 let quadro;
-function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';cancelAnimationFrame(quadro);
+function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';document.documentElement.dataset.seasonKey=natal?'natal':novo?'novo':texto==='É Carnaval!'?'carnaval':texto==='Feliz Páscoa!'?'pascoa':texto==='Temporada de festa junina'?'junina':texto==='Halloween'?'halloween':'';document.getElementById('faixa').hidden=texto==='Portfólio profissional';cancelAnimationFrame(quadro);
 $('luzes').innerHTML=natal||novo?'<i></i>'.repeat(44):'';$('luzes').className=natal||novo?'luzes':'';
 if(!(natal||novo)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.createElement('canvas'),g=c.getContext('2d');$('enfeites').replaceChildren(c);
@@ -50,7 +51,7 @@ if(natal)F.forEach(n=>{n.y=(n.y+n.z*1.45)%H;n.x=(n.x+Math.sin(t/1400+n.f)*n.z*.8
 else{if(t-ult>1100){ult=t;const x=W*(.15+r()*.7),y=H*(.12+r()*.35),cor=['#ffcf5c','#d9e1f2','#8b7bff','#35d6e8'][r()*4|0];for(let k=0;k<36;k++){const a=k/36*6.283,v=1+r()*1.8;E.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,vida:1,cor})}}
 E=E.filter(q=>(q.vida-=.012)>0);E.forEach(q=>{q.x+=q.u;q.y+=q.v+=.018;g.globalAlpha=q.vida*.8;g.fillStyle=q.cor;g.fillRect(q.x,q.y,2.5,2.5)})}})(0)}
 $('previa').onchange=e=>{if(!e.target.value){hoje=null;atualizar();return}
-const[m,d]=e.target.value.split(',').map(Number),P=pascoa(hoje.getFullYear()),[texto,icones]=tema(m===1?mais(P,-47):m===2?P:new Date(hoje.getFullYear(),m,d)),I=[...new Intl.Segmenter().segment(icones)].map(x=>x.segment);
+const[m,d]=e.target.value.split(',').map(Number),P=pascoa(hoje.getFullYear()),[texto,icones]=tema(m===1?mais(P,-47):m===2?P:new Date(hoje.getFullYear(),m,d)),I=segmentar(icones);
 $('faixa').textContent='Prévia: '+texto;$('enfeites').innerHTML=I.concat(I,I).map((x,i,a)=>'<span style="left:'+(i*100/a.length)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+x+'</span>').join('');efeitos(texto)};
 $('alternar').onclick=e=>{const c=$('enfeites');c.hidden=!c.hidden;$('luzes').hidden=c.hidden;try{localStorage.setItem('enfeites',c.hidden?'0':'1')}catch{};e.currentTarget.textContent=c.hidden?'Enfeites desligados':'Enfeites ligados';e.currentTarget.setAttribute('aria-pressed',!c.hidden)};
 $('ant').onclick=()=>{ver=new Date(ver.getFullYear(),ver.getMonth()-1,1);calendario()};
@@ -59,4 +60,4 @@ function consultar(k){selecionada=k;ver=new Date(k.getFullYear(),k.getMonth(),1)
 $('cal-search').addEventListener('submit',e=>{e.preventDefault();const [a,m,d]=$('cal-date').value.split('-').map(Number);const k=new Date(a,m-1,d);if(a>=1900&&a<=2100&&k.getMonth()===m-1&&k.getDate()===d)consultar(k);else $('cal-result').textContent='Informe uma data válida entre 1900 e 2100.'});
 $('dias').addEventListener('click',e=>{const b=e.target.closest('button[data-dia]');if(b)consultar(new Date(ver.getFullYear(),ver.getMonth(),+b.dataset.dia))});
 $('cal-today').addEventListener('click',()=>consultar(agora()));
-atualizar();try{if(localStorage.getItem('enfeites')==='0')$('alternar').click()}catch{};setInterval(atualizar,60000);
+atualizar();try{if(localStorage.getItem('enfeites')==='0')$('alternar').click()}catch{};setInterval(atualizar,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizar()});window.addEventListener('pageshow',atualizar);window.addEventListener('focus',atualizar);
