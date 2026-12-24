@@ -8,7 +8,7 @@ function datasDoAno(a){const L=[],add=(d,t,f)=>L.push({d,t,f}),fx=(m,d,t,f)=>add
 [[1,1,'Confraternização Universal'],[4,21,'Tiradentes'],[5,1,'Dia do Trabalho'],[9,7,'Independência do Brasil'],[10,12,'Nossa Senhora Aparecida'],[11,2,'Finados'],[11,15,'Proclamação da República'],[11,20,'Consciência Negra'],[12,25,'Natal']].forEach(x=>fx(...x,'Feriado nacional'));
 add(mais(P,-47),'Carnaval','Ponto facultativo');add(mais(P,-2),'Sexta-feira Santa','Feriado');add(P,'Páscoa','Data comemorativa');add(mais(P,60),'Corpus Christi','Ponto facultativo');
 [[3,8,'Dia da Mulher'],[6,12,'Dia dos Namorados'],[6,24,'São João'],[10,31,'Halloween'],[12,24,'Véspera de Natal'],[12,31,'Véspera de Ano Novo']].forEach(x=>fx(...x,'Data comemorativa'));
-add(domingo(a,4,2),'Dia das Mães','Data comemorativa');add(domingo(a,7,2),'Dia dos Pais','Data comemorativa');add(new Date(a,0,256),'Dia do Programador','Data comemorativa');
+add(domingo(a,4,2),'Dia das Mães','Data comemorativa');add(domingo(a,7,2),'Dia dos Pais','Data comemorativa');add(new Date(a,0,256-1),'Dia do Programador','Data comemorativa');
 if(ANIVERSARIO)fx(...ANIVERSARIO,'Aniversário do Luis Gustavo','Aniversário');
 return L.sort((x,y)=>x.d-y.d)}
 function tema(h){const a=h.getFullYear(),m=h.getMonth()+1,d=h.getDate(),n=m*100+d,P=pascoa(a),entre=(i,f)=>h>=i&&h<=f;
@@ -51,7 +51,7 @@ if(natal)F.forEach(n=>{n.y=(n.y+n.z*1.45)%H;n.x=(n.x+Math.sin(t/1400+n.f)*n.z*.8
 else{if(t-ult>1100){ult=t;const x=W*(.15+r()*.7),y=H*(.12+r()*.35),cor=['#ffcf5c','#d9e1f2','#8b7bff','#35d6e8'][r()*4|0];for(let k=0;k<36;k++){const a=k/36*6.283,v=1+r()*1.8;E.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,vida:1,cor})}}
 E=E.filter(q=>(q.vida-=.012)>0);E.forEach(q=>{q.x+=q.u;q.y+=q.v+=.018;g.globalAlpha=q.vida*.8;g.fillStyle=q.cor;g.fillRect(q.x,q.y,2.5,2.5)})}})(0)}
 $('previa').onchange=e=>{if(!e.target.value){hoje=null;atualizar();return}
-const[m,d]=e.target.value.split(',').map(Number),P=pascoa(hoje.getFullYear()),[texto,icones]=tema(m===1?mais(P,-47):m===2?P:new Date(hoje.getFullYear(),m,d)),I=segmentar(icones);
+const[m,d]=e.target.value.split(',').map(Number),P=pascoa(hoje.getFullYear()),[texto,icones]=tema(m===1&&d===0?mais(P,-47):m===2&&d===0?P:new Date(hoje.getFullYear(),m,d)),I=segmentar(icones);
 $('faixa').textContent='Prévia: '+texto;$('enfeites').innerHTML=I.concat(I,I).map((x,i,a)=>'<span style="left:'+(i*100/a.length)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+x+'</span>').join('');efeitos(texto)};
 $('alternar').onclick=e=>{const c=$('enfeites');c.hidden=!c.hidden;$('luzes').hidden=c.hidden;try{localStorage.setItem('enfeites',c.hidden?'0':'1')}catch{};e.currentTarget.textContent=c.hidden?'Enfeites desligados':'Enfeites ligados';e.currentTarget.setAttribute('aria-pressed',!c.hidden)};
 $('ant').onclick=()=>{ver=new Date(ver.getFullYear(),ver.getMonth()-1,1);calendario()};
