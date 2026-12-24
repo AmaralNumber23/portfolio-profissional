@@ -1,0 +1,12 @@
+
+#presepio-natal h2::before,#presepio-natal h2::after{content:none!important;display:none!important}
+#presepio-natal h2{overflow-wrap:break-word}
+#presepio-natal img[hidden],#presepio-natal .nativity-fallback[hidden]{display:none!important}
+#presepio-natal .nativity-fallback{padding:2rem 1rem;border:1px solid #d8b56c55;border-radius:12px;color:#ffe29a}
+#presepio-natal{box-sizing:border-box;width:calc(100% - 2rem)}
+.project-card{min-width:0;overflow-wrap:anywhere}
+.project-card img,.project-card iframe{max-width:100%}
+html[data-festa="natal"] #christmas-world .sleigh{filter:drop-shadow(0 3px 3px #0008) drop-shadow(0 0 8px #ffcf7955)}
+html[data-festa="natal"] #christmas-world .deer-run{animation:deerBound .48s ease-in-out infinite alternate}
+html[data-festa="natal"] #christmas-world .santa-wave{animation:santaWave 1.1s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){html[data-festa="natal"] #christmas-world .deer-run,html[data-festa="natal"] #christmas-world .santa-wave{animation:none!important}}
