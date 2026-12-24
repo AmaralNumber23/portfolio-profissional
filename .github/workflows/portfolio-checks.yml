@@ -42,7 +42,7 @@ jobs:
             assert.equal(tema(new Date(year,0,1))[0],'Feliz Ano Novo!');
             assert.equal(tema(pascoa(year))[0],'Feliz Páscoa!');
             assert.equal(tema(mais(pascoa(year),-47))[0],'É Carnaval!');
-            assert.equal(+datasDoAno(year).find(x=>x.t==='Dia do Programador').d,+new Date(year,0,255));
+            assert.equal(+datasDoAno(year).find(x=>x.t==='Dia do Programador').d,+new Date(year,0,256));
           }
           JS
       - name: Browser smoke tests
