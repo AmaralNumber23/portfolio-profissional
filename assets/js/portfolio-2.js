@@ -8,7 +8,7 @@ function datasDoAno(a){const L=[],add=(d,t,f)=>L.push({d,t,f}),fx=(m,d,t,f)=>add
 [[1,1,'Confraternização Universal'],[4,21,'Tiradentes'],[5,1,'Dia do Trabalho'],[9,7,'Independência do Brasil'],[10,12,'Nossa Senhora Aparecida'],[11,2,'Finados'],[11,15,'Proclamação da República'],[11,20,'Consciência Negra'],[12,25,'Natal']].forEach(x=>fx(...x,'Feriado nacional'));
 add(mais(P,-47),'Carnaval','Ponto facultativo');add(mais(P,-2),'Sexta-feira Santa','Feriado');add(P,'Páscoa','Data comemorativa');add(mais(P,60),'Corpus Christi','Ponto facultativo');
 [[3,8,'Dia da Mulher'],[6,12,'Dia dos Namorados'],[6,24,'São João'],[10,31,'Halloween'],[12,24,'Véspera de Natal'],[12,31,'Véspera de Ano Novo']].forEach(x=>fx(...x,'Data comemorativa'));
-add(domingo(a,4,2),'Dia das Mães','Data comemorativa');add(domingo(a,7,2),'Dia dos Pais','Data comemorativa');add(new Date(a,0,256-1),'Dia do Programador','Data comemorativa');
+add(domingo(a,4,2),'Dia das Mães','Data comemorativa');add(domingo(a,7,2),'Dia dos Pais','Data comemorativa');add(new Date(a,0,256),'Dia do Programador','Data comemorativa');
 if(ANIVERSARIO)fx(...ANIVERSARIO,'Aniversário do Luis Gustavo','Aniversário');
 return L.sort((x,y)=>x.d-y.d)}
 function tema(h){const a=h.getFullYear(),m=h.getMonth()+1,d=h.getDate(),n=m*100+d,P=pascoa(a),entre=(i,f)=>h>=i&&h<=f;
