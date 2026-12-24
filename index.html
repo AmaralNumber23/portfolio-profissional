@@ -67,7 +67,7 @@
 <a class="btn" href="https://github.com/AmaralNumber23">Ver repositórios no GitHub</a>
 </section>
 <section class="rev">
-<h2>Trajetória</h2>
+<h2 id="trajetoria">Trajetória</h2>
 <div class="linha">
 <div class="card"><h3>Carolla Ferraro, 2026</h3><p>Analista de processos: requisitos, testes, projeto de rastreabilidade com a LCS, integração de sistemas e liderança de 28 colaboradores em 10 frentes operacionais.</p></div>
 <div class="card"><h3>Street Walker, 2024 a 2026</h3><p>Planejamento de produção e compras com ERP e Excel.</p></div>
@@ -84,7 +84,7 @@
 <h2>Cursos</h2>
 <div class="grade"><div class="card"><h3>Origamid</h3><p>Front-End e UX/UI Design (94 h), CSS Grid, Flexbox e UI Design.</p></div><div class="card"><h3>Fundação Bradesco</h3><p>Power BI e Segurança da Informação.</p></div></div>
 </section>
-<section id="calendario" class="rev">
+<section id="laboratorio" class="rev"><h2>Laboratório de desenvolvimento</h2><p>Explore na prática recursos de CSS e JavaScript usados na web.</p><div class="grade"><div class="card"><h3>CSS Grid interativo</h3><label>Colunas <input id="lab-cols" type="range" min="1" max="4" value="3"></label><div id="lab-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0"><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">1</span><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">2</span><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">3</span><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">4</span><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">5</span><span style="background:var(--a);color:#101426;border-radius:8px;padding:12px;text-align:center">6</span></div><code id="lab-code">grid-template-columns: repeat(3, 1fr);</code></div><div class="card"><h3>Terminal interativo</h3><p>Comandos: ajuda, habilidades, projetos, contato, limpar.</p><pre id="lab-output" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;min-height:70px">Digite ajuda para começar.</pre><form id="lab-terminal"><label for="lab-command">Comando</label><input id="lab-command" autocomplete="off" style="width:100%;box-sizing:border-box;font:inherit"><button class="btn" type="submit">Executar</button></form></div></div></section><section id="calendario" class="rev">
 <h2>Calendário</h2>
 <div class="card"><div class="cal-topo"><button type="button" id="ant" aria-label="Mês anterior">‹</button><h3 id="mes"></h3><button type="button" id="prox" aria-label="Próximo mês">›</button></div>
 <div class="dias" id="dias"></div><div id="datas"></div><p id="proxima"></p><button type="button" id="alternar" aria-pressed="true">Enfeites ligados</button> <label>Prévia<select id="previa"><option value="">Automático</option><option value="11,25">Natal</option><option value="11,31">Ano Novo</option><option value="1,8">Carnaval</option><option value="2,28">Páscoa</option><option value="5,24">Junina</option><option value="9,31">Halloween</option></select></label></div>
@@ -115,6 +115,6 @@
 <script>
 (()=>{const select=document.getElementById('perfil-modo'),img=document.getElementById('perfil-img'),status=document.getElementById('perfil-aviso');if(!select||!img)return;const fallback=img.getAttribute('src'),avatar='./assets/kling_20261224_IMAGE_Create_a_p_6097_2.png',photo='./assets/Retrato%20profissional%20de%20homem%20sorrindo.png';let version=0;function render(){const v=++version;const mode=select.value;try{localStorage.setItem('perfil-modo',mode)}catch{}const paths=mode==='avatar'?[avatar]:[photo,avatar];function next(i){if(v!==version)return;if(i>=paths.length){img.src=fallback;img.alt='Avatar ilustrativo';status.textContent='Imagem personalizada ainda indisponível.';return}const test=new Image();test.onload=()=>{if(v!==version)return;img.src=paths[i];img.alt=paths[i]===avatar?'Avatar 3D de Luis Gustavo':'Fotografia profissional de Luis Gustavo';status.textContent=mode==='foto'&&paths[i]===avatar?'Fotografia ainda indisponível.':''};test.onerror=()=>next(i+1);test.src=paths[i]}next(0)}try{const saved=localStorage.getItem('perfil-modo');if(['auto','avatar','foto'].includes(saved))select.value=saved}catch{}select.addEventListener('change',render);render()})();
 </script>
-</body>
+<script src="./assets/js/lab.js?v=31"></script></body>
 
 </html>
