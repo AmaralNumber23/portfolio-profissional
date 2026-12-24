@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,7 +56,7 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
-              for(const width of [375,768,1440]){
+              for(const width of [320,375,390,768,1024,1440,1920]){
                 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
                 await page.route('https://**/*',route=>route.abort());
                 const errors=[];
