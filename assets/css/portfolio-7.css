@@ -1,0 +1,11 @@
+
+html[data-festa="natal"] #faixa{z-index:3;opacity:1!important;color:#ffe39a!important;background:linear-gradient(105deg,#063b2b,#172c29 50%,#6b192d)!important;text-shadow:0 1px 2px #241100,0 0 12px #ffc45b99;box-shadow:0 2px 16px #e4b64d33;font-weight:800;border-block:1px solid #c99a45}
+html[data-festa="natal"] .luzes{z-index:3;isolation:isolate;height:30px;background:repeating-linear-gradient(105deg,#123f2b 0 8px,#246047 8px 12px) top/100% 7px no-repeat}
+html[data-festa="natal"] .luzes i{margin-top:8px;width:9px;height:15px;border:1px solid #fff8;box-shadow:0 0 9px currentColor,0 0 22px currentColor}
+html[data-festa="natal"] .luzes i:nth-child(5n){width:14px;height:17px;background:radial-gradient(circle at 30% 25%,#fff1b7,#c99a32 45%,#765019);border-radius:50%;color:#ffd36c}
+html[data-festa="natal"] #christmas-world{opacity:1;background:linear-gradient(#081827,#102b3a 75%,#173747)}
+html[data-festa="natal"] #christmas-world svg{opacity:.72}
+#christmas-world .santa-wave{transform-box:fill-box;transform-origin:90% 90%;animation:santaWave .9s ease-in-out infinite alternate}
+@keyframes santaWave{from{transform:rotate(-12deg)}to{transform:rotate(20deg)}}
+html[data-festa="natal"] body:has(#enfeites[hidden]) #christmas-world{display:none!important}
+@media(prefers-reduced-motion:reduce){#christmas-world .santa-wave{animation:none}}
