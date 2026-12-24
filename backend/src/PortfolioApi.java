@@ -8,6 +8,11 @@ public final class PortfolioApi {
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/api/health", exchange -> {
             try {
+                exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+                if (!"/api/health".equals(exchange.getRequestURI().getPath())) {
+                    exchange.sendResponseHeaders(404, -1);
+                    return;
+                }
                 if (!"GET".equals(exchange.getRequestMethod())) {
                     exchange.getResponseHeaders().set("Allow", "GET");
                     exchange.sendResponseHeaders(405, -1);
@@ -20,6 +25,7 @@ public final class PortfolioApi {
                 exchange.getResponseBody().write(body);
             } finally { exchange.close(); }
         });
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> server.stop(1)));
         server.start();
     }
 }
