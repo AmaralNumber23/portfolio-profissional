@@ -1,0 +1,13 @@
+
+html[data-festa="natal"] #christmas-world svg{opacity:.78}
+html[data-festa="natal"] #christmas-world .sleigh{animation:cinematicFlight 23s linear infinite;filter:drop-shadow(0 3px 4px #0008) drop-shadow(0 0 5px #ffd87b55)}
+@keyframes cinematicFlight{0%{transform:translate(-1050px,58px)}25%{transform:translate(-400px,42px)}50%{transform:translate(250px,65px)}75%{transform:translate(900px,45px)}100%{transform:translate(1550px,58px)}}
+#christmas-world .magic-trail circle{animation:magicTwinkle 1.6s ease-in-out infinite alternate}
+@keyframes magicTwinkle{from{opacity:.15}to{opacity:.95}}
+html[data-festa="natal"] .card{border-color:#d3ad654d;box-shadow:0 8px 32px #0003,inset 0 1px #ffe4a51a}
+html[data-festa="natal"] .card:hover{border-color:#eac77c;box-shadow:0 8px 32px #0004,0 0 20px #eac77c22}
+html[data-festa="natal"] main section>h2{color:#f5d99c;text-shadow:0 0 14px #d5a54a40}
+html[data-festa="natal"] .luzes i{box-shadow:0 0 8px currentColor,0 0 20px currentColor,0 0 32px currentColor}
+html[data-festa="natal"][data-theme="light"] #christmas-world svg{opacity:.45}
+@media(max-width:600px){html[data-festa="natal"] #christmas-world svg{opacity:.48}}
+@media(prefers-reduced-motion:reduce){html[data-festa="natal"] #christmas-world .sleigh,#christmas-world .magic-trail circle{animation:none!important}}
