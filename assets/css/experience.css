@@ -12,3 +12,8 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#projetos .project-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px #0003}}
 @media(prefers-reduced-motion:reduce){#projetos .project-card{transition:none}}
 @media print{.project-search,.project-preview{display:none!important}}
+
+/* V30: iframe precisa manter a largura virtual antes da escala. */
+#projetos .preview-viewport iframe{width:250%;height:250%;max-width:none;max-height:none;transform:scale(.4);transform-origin:top left;display:block}
+#projetos .preview-viewport{width:100%;aspect-ratio:16/10;isolation:isolate}
+@media(max-width:600px){#projetos .preview-viewport iframe{width:200%;height:200%;transform:scale(.5)}#projetos .project-search{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#projetos .project-search input{width:100%;box-sizing:border-box;font-size:16px}#projetos .project-search output{justify-self:end}#projetos .project-body .btn{display:flex;justify-content:center;align-items:center;min-height:44px;margin:.4rem 0;width:100%;box-sizing:border-box}#projetos .preview-overlay span{font-size:.8rem;max-width:100%;text-align:center}#projetos .project-card{transform:none!important}}
