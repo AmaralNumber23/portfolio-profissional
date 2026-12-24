@@ -1,0 +1,8 @@
+
+#christmas-world{display:none;position:relative;isolation:isolate;width:100%;height:clamp(220px,32vw,420px);overflow:hidden;background:linear-gradient(#071426,#173d51 70%,#c1dce5);border-bottom:2px solid #e8c77b}
+html[data-festa="natal"] #christmas-world{display:block}.recrutador #christmas-world{display:none!important}
+#christmas-world svg{position:absolute;inset:0;width:100%;height:100%}#christmas-world .sleigh{animation:sleighFlight 16s ease-in-out infinite;transform-origin:center}#christmas-world .twinkle{animation:christmasGlow 2s ease-in-out infinite alternate}#christmas-world .twinkle:nth-child(2n){animation-delay:-1s}
+#christmas-world .greeting{position:absolute;inset:12% 25% auto;text-align:center;color:#fff;text-shadow:0 2px 20px #071426}#christmas-world .greeting strong{display:block;font-size:clamp(26px,5vw,76px);font-family:Georgia,serif;line-height:1.1;color:#ffe6ad}#christmas-world .greeting small{font-size:clamp(10px,1.3vw,18px);letter-spacing:.18em;text-transform:uppercase}
+@keyframes sleighFlight{0%{transform:translate(-180px,10px)}50%{transform:translate(180px,-20px)}100%{transform:translate(-180px,10px)}}@keyframes christmasGlow{from{opacity:.35}to{opacity:1}}
+html[data-festa="natal"] #season-scene{display:none}html[data-festa="natal"] .hero{padding-top:2rem}
+@media(max-width:600px){#christmas-world .greeting{inset:10% 8% auto}#christmas-world svg{width:160%;left:-30%}}@media(prefers-reduced-motion:reduce){#christmas-world *{animation:none!important}}
