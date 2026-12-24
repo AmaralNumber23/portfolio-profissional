@@ -13,9 +13,9 @@ if(!calmo&&'IntersectionObserver'in window){
 R.classList.add('js');
 const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.05});
 document.querySelectorAll('.rev').forEach(s=>o.observe(s));
-const el=document.getElementById('digita'),f=['Desenvolvedor Front-End','Engenheiro da Computação em formação','HTML, CSS e JavaScript'];
+const el=document.getElementById('digita'),pt=['Desenvolvedor Front-End','Engenheiro da Computação em formação','HTML, CSS e JavaScript'],en=['Front-End Developer','Computer Engineering graduate candidate','HTML, CSS and JavaScript'];let f=pt;
 let i=0,n=0,d=1;
-(function t(){n+=d;el.textContent=f[i].slice(0,n);let w=d>0?70:35;
+(function t(){const next=R.lang.startsWith('en')?en:pt;if(next!==f){f=next;n=0;d=1}n+=d;el.textContent=f[i].slice(0,n);let w=d>0?70:35;
 if(n===f[i].length){d=-1;w=1600}else if(n===0){d=1;i=(i+1)%f.length}
 setTimeout(t,w)})();
 document.querySelectorAll('article.card').forEach(c=>{
@@ -36,5 +36,5 @@ links.forEach(a=>a.classList.toggle('ativo',a===atual))}
 addEventListener('scroll',rolar,{passive:true});rolar();
 let largura=innerWidth;
 addEventListener('resize',()=>{if(innerWidth!==largura){largura=innerWidth;medir();if(calmo)desenhar()}});medir();desenhar();
-document.getElementById('copiar').onclick=async e=>{const bt=e.currentTarget;try{await navigator.clipboard.writeText('amaralnumber23@gmail.com');bt.textContent='E-mail copiado ✓'}catch{bt.textContent='Toque no e-mail para enviar'}};
+document.getElementById('copiar').onclick=async e=>{const bt=e.currentTarget;try{await navigator.clipboard.writeText('amaralnumber23@gmail.com');bt.textContent=R.lang.startsWith('en')?'Email copied ✓':'E-mail copiado ✓'}catch{bt.textContent=R.lang.startsWith('en')?'Select the email link to send':'Toque no e-mail para enviar'}};
 if(!calmo&&'IntersectionObserver'in window){const v=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;v.unobserve(e.target);e.target.classList.add('on');const b=e.target.querySelector('b[data-n]');if(b){const t0=performance.now();(function c(t){const p=Math.max(0,Math.min(1,(t-t0)/1200));b.textContent=Math.round(p*b.dataset.n);if(p<1)requestAnimationFrame(c)})(t0)}}));document.querySelectorAll('.linha .card,.nums .card').forEach(c=>v.observe(c))}
