@@ -1,0 +1,18 @@
+
+html[data-festa="natal"] body{isolation:isolate;background:var(--bg)}
+html[data-festa="natal"] #christmas-world{position:fixed;inset:0;width:100%;height:100%;max-width:none;margin:0;z-index:-1;border:0;pointer-events:none;background:linear-gradient(180deg,#081827,#102b3a 75%,#173747);opacity:.85}
+html[data-festa="natal"] #christmas-world svg{width:100%;height:100%;left:0;opacity:.48}
+#christmas-world .greeting{display:none}
+html[data-festa="natal"] #christmas-world .sleigh{animation:immersiveFlight 24s linear infinite;transform-box:view-box;transform-origin:0 0}
+@keyframes immersiveFlight{0%{transform:translate(-850px,-35px)}45%{transform:translate(250px,-90px)}100%{transform:translate(1550px,-30px)}}
+html[data-festa="natal"] #faixa{position:relative;padding:.8rem 1rem 1rem;font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,2.1rem);letter-spacing:.035em;color:#fff0c2;text-shadow:0 0 18px #e9b95580;background:linear-gradient(110deg,#064a35,#102a29 48%,#7c2035);border-bottom:1px solid #d8b568}
+html[data-festa="natal"] .luzes{height:24px;position:relative;background:linear-gradient(#46614c,#46614c) center 2px/100% 2px no-repeat;overflow:visible;pointer-events:none}
+html[data-festa="natal"] .luzes i{width:7px;height:13px;margin-top:3px;box-shadow:0 0 8px currentColor,0 0 18px currentColor,0 0 28px currentColor;animation:festiveBulb 3s ease-in-out infinite alternate}
+@keyframes festiveBulb{0%,20%{opacity:.45;filter:brightness(.8)}70%,100%{opacity:1;filter:brightness(1.4)}}
+html[data-festa="natal"] .enfeites{z-index:0}
+html[data-festa="natal"] main,html[data-festa="natal"] footer{position:relative;z-index:1}
+html[data-festa="natal"] .hero{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--bg) 82%,transparent),transparent 85%);padding-top:clamp(2rem,5vw,4rem)}
+html[data-festa="natal"][data-theme="light"] #christmas-world{opacity:.18}
+@media(max-width:600px){html[data-festa="natal"] #christmas-world svg{width:100%;left:0;opacity:.32}html[data-festa="natal"] .luzes i:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){html[data-festa="natal"] #christmas-world .sleigh,html[data-festa="natal"] .luzes i{animation:none!important}}
+@media print{#christmas-world{display:none!important}}
