@@ -28,3 +28,20 @@ jobs:
                       assert Path(p.split('?')[0]).is_file(), p
           Check().feed(Path('index.html').read_text())
           PY
+      - name: Test calendar rules
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const source = fs.readFileSync('assets/js/portfolio-2.js','utf8').split('const agora=')[0];
+          const test = new Function(source + 'return {tema,pascoa,mais,datasDoAno}');
+          const {tema,pascoa,mais,datasDoAno} = test();
+          for(const year of [2026,2027,2028,2030]){
+            assert.equal(tema(new Date(year,11,24))[0],'Feliz Natal!');
+            assert.equal(tema(new Date(year,11,26))[0],'Portfólio profissional');
+            assert.equal(tema(new Date(year,0,1))[0],'Feliz Ano Novo!');
+            assert.equal(tema(pascoa(year))[0],'Feliz Páscoa!');
+            assert.equal(tema(mais(pascoa(year),-47))[0],'É Carnaval!');
+            assert.equal(+datasDoAno(year).find(x=>x.t==='Dia do Programador').d,+new Date(year,0,255));
+          }
+          JS
