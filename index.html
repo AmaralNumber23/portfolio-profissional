@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luis Gustavo Amaral, desenvolvedor Front-End</title>
 <meta name="description" content="Portfólio de Luis Gustavo Amaral Silva, desenvolvedor Front-End de Franca, SP.">
-<link rel="canonical" href="https://amaralnumber23.github.io/">
+<link rel="canonical" href="https://amaralnumber23.github.io/portfolio-profissional/">
 <meta property="og:title" content="Luis Gustavo Amaral">
 <meta property="og:description" content="Portfólio de Luis Gustavo Amaral Silva, desenvolvedor Front-End de Franca, SP.">
-<meta property="og:url" content="https://amaralnumber23.github.io/">
-<meta name="claude:search" content="Portfólio animado de Luis Gustavo Amaral Silva, desenvolvedor Front-End júnior. Tem fundo de partículas, texto digitado, tecnologias, projetos, trajetória e contato, com tema escuro e claro.">
+<meta property="og:url" content="https://amaralnumber23.github.io/portfolio-profissional/">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/evolucao.css">
 <style>
@@ -128,6 +127,7 @@ dialog::backdrop{background:#0008}
 .recrutador *{animation:none!important}
 .recrutador .rev,.recrutador .linha .card{opacity:1!important;transform:none!important}
 </style>
+<style id="profile-layout-fix">.avatar{isolation:isolate;flex:none}.avatar span{min-width:0;min-height:0;overflow:hidden;font-size:1rem}.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;font-size:.75rem}.perfil-opcoes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;margin:1rem auto;font-size:.85rem}.perfil-opcoes select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.35rem}.perfil-opcoes small{flex-basis:100%}main{max-width:72rem}.hero{padding-block:clamp(3rem,8vw,6rem)}.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:var(--a)}select:focus-visible{outline:3px solid var(--b)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media(max-width:480px){main{padding-inline:1rem}nav{gap:.45rem}.hero .btn{max-width:100%;white-space:normal}}</style>
 </head>
 <body>
 <div id="barra" aria-hidden="true"></div>
@@ -143,7 +143,7 @@ dialog::backdrop{background:#0008}
 <main>
 <section id="sobre" class="hero">
 <div class="status">Disponível para vagas júnior</div>
-<div class="avatar" id="perfil-visual"><span><img id="perfil-img" src="assets/avatar.svg" alt="Ilustração tecnológica provisória, não representa a aparência real de Luis"></span></div><div class="perfil-opcoes"><label for="perfil-modo">Apresentação visual</label> <select id="perfil-modo"><option value="auto">Automático</option><option value="avatar">Avatar 2D</option><option value="foto">Fotografia</option></select><small id="perfil-aviso" role="status"></small></div>
+<div class="avatar" id="perfil-visual"><span><img id="perfil-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2280%22%20fill%3D%22%23171d35%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2258%22%20r%3D%2227%22%20fill%3D%22%2335d6e8%22%2F%3E%3Cpath%20d%3D%22M30%20142v-10a50%2050%200%200%201%20100%200v10%22%20fill%3D%22%238b7bff%22%2F%3E%3C%2Fsvg%3E" alt="Avatar tecnológico ilustrativo"></span></div><div class="perfil-opcoes"><label for="perfil-modo">Apresentação visual</label> <select id="perfil-modo"><option value="auto">Automático</option><option value="avatar">Avatar 2D</option><option value="foto">Fotografia</option></select><small id="perfil-aviso" role="status"></small></div>
 <h1>Luis Gustavo Amaral</h1>
 <p class="digita" id="digita">Desenvolvedor Front-End</p>
 <a class="btn cheio" href="mailto:amaralnumber23@gmail.com">Entrar em contato</a><a class="btn" href="curriculo.pdf" download>Baixar currículo</a><a class="btn" href="curriculo.pdf" target="_blank" rel="noopener">Visualizar / imprimir PDF</a><a class="btn" href="https://github.com/AmaralNumber23">Ver GitHub</a>
@@ -344,6 +344,7 @@ b.onclick=()=>{usar(!en);try{localStorage.setItem('idioma',en?'en':'pt')}catch{}
 let s;try{s=localStorage.getItem('idioma')}catch{}if(s==='en')usar(true)}
 </script>
 <script src="assets/evolucao.js"></script>
+<script>document.querySelectorAll('img.foto').forEach(img=>{const fallback=()=>{img.hidden=true;img.style.display='none'};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();img.loading='lazy'});</script>
 </body>
 
 </html>
