@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luis Gustavo Amaral, desenvolvedor Front-End</title>
+<meta name="description" content="Portfólio de Luis Gustavo Amaral Silva, desenvolvedor Front-End de Franca, SP.">
+<link rel="canonical" href="https://amaralnumber23.github.io/">
+<meta property="og:title" content="Luis Gustavo Amaral">
+<meta property="og:description" content="Portfólio de Luis Gustavo Amaral Silva, desenvolvedor Front-End de Franca, SP.">
+<meta property="og:url" content="https://amaralnumber23.github.io/">
+<meta name="claude:search" content="Portfólio animado de Luis Gustavo Amaral Silva, desenvolvedor Front-End júnior. Tem fundo de partículas, texto digitado, tecnologias, projetos, trajetória e contato, com tema escuro e claro.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/evolucao.css">
+<style>
+:root{--bg:#0d1022;--ink:#eef0ff;--soft:#a9afd0;--card:#171b36;--line:#2c3260;--a:#8b7bff;--b:#35d6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f5fc;--ink:#161a33;--soft:#4d5375;--card:#fff;--line:#d5d8ee;--a:#5340d6;--b:#08788a;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Sora,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);padding:.7rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+header b{font-weight:800}
+nav{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;font-size:.85rem}
+a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--b)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;cursor:pointer}
+main{max-width:60rem;margin:auto;padding:0 1.25rem 2rem}
+section{padding:3.5rem 0 0}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.1;margin:1.2rem 0 .4rem;font-weight:800}
+h2{font-size:1.8rem;margin:0 0 1.2rem;font-weight:800}
+h2::after{content:"";display:block;width:3.5rem;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b))}
+h3{font-size:1.05rem;margin:0}
+p{color:var(--soft);margin:.5rem 0}
+.hero{text-align:center}
+.avatar{width:9rem;height:9rem;margin:auto;border-radius:50%;padding:4px;position:relative;display:grid;place-items:center;font-weight:800;font-size:2.5rem}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a),var(--b),var(--a));animation:giro 4s linear infinite}
+.avatar span{position:relative;background:var(--card);border-radius:50%;width:100%;height:100%;display:grid;place-items:center}
+@keyframes giro{to{transform:rotate(360deg)}}
+.digita{color:var(--b);font-weight:600;min-height:1.7em}
+.btn{display:inline-block;margin:.5rem .25rem 0;padding:.6rem 1.3rem;border-radius:999px;border:2px solid var(--a);font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}
+.cheio{background:var(--a);color:var(--bg)}
+.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.skills{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.25rem;transition:transform .15s,border-color .2s}
+.card:hover{border-color:var(--b)}
+.skills .card{text-align:center;font-weight:600}
+.capa{height:8rem;border-radius:10px;margin-bottom:1rem;background:linear-gradient(120deg,var(--a),var(--b));background-size:200% 200%;animation:onda 6s ease infinite alternate}
+@keyframes onda{to{background-position:100% 100%}}
+.js .rev{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.js .rev.on{opacity:1;transform:none}
+footer{text-align:center;color:var(--soft);padding:2rem 1rem;font-size:.85rem}
+#barra{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:13}
+nav a{padding:.2rem 0;border-bottom:2px solid transparent}
+nav a.ativo{border-color:var(--b)}
+.status{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .9rem;font-size:.8rem;margin-bottom:1.5rem}
+.status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#2fd47a}
+.card{box-shadow:0 10px 30px rgb(0 0 0/.14)}
+.capa{position:relative;overflow:hidden}
+.capa::before{content:"";position:absolute;inset:1.4rem 1.4rem 0;border-radius:8px 8px 0 0;background:linear-gradient(var(--line) 0 0) 1rem 2.2rem/55% .6rem no-repeat,linear-gradient(var(--line) 0 0) 1rem 3.6rem/75% .6rem no-repeat,var(--card)}
+.capa::after{content:"•••";position:absolute;top:1.5rem;left:2.2rem;color:var(--soft);letter-spacing:.1em}
+.tags{font-size:.75rem;color:var(--b);font-weight:600;margin-bottom:0}
+.linha{border-left:2px solid var(--line);padding-left:1.5rem;display:grid;gap:1rem}
+.linha .card{position:relative}
+.linha .card::before{content:"";position:absolute;left:calc(-1.5rem - 8px);top:1.5rem;width:12px;height:12px;border-radius:50%;background:var(--b)}
+#sobre h1{background:linear-gradient(90deg,var(--ink),var(--a),var(--b),var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 8s linear infinite}
+@keyframes brilho{to{background-position:300% 0}}
+.codigo{max-width:30rem;margin:2rem auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px color-mix(in srgb,var(--a) 22%,transparent)}
+.codigo div{padding:.4rem 1rem;border-bottom:1px solid var(--line);color:var(--soft);font-size:.75rem}
+.codigo pre{margin:0;padding:1rem;overflow-x:auto;font:.8rem/1.7 ui-monospace,monospace}
+.codigo i{font-style:normal;color:var(--b)}
+#sobre>*{animation-name:entra;animation-duration:.7s;animation-fill-mode:backwards}
+#sobre>h1{animation:entra .7s .15s backwards,brilho 8s linear infinite}
+#sobre>.codigo{animation-delay:.35s}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}}
+.nums{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));margin-top:1.2rem}
+.nums .card{text-align:center;font-size:.8rem;color:var(--soft)}
+.nums b{display:block;font-size:2.2rem;color:var(--b)}
+.destaque{grid-column:1/-1;border-color:var(--a)}
+.destaque .capa{height:12rem}
+.js .linha .card{opacity:0;transform:translateY(20px);transition:.6s}
+.js .linha .card.on{opacity:1;transform:none}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:1rem;top:5rem;z-index:20;background:var(--card);padding:.5rem}
+@media (max-width:30rem){header{justify-content:center}nav{justify-content:center;gap:.7rem;font-size:.75rem}.btn{display:block;margin:.6rem 0 0;width:100%;text-align:center}}
+header{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px)}
+main{counter-reset:sec}
+main h2{counter-increment:sec}
+main h2::before{content:"0" counter(sec) ". ";color:var(--b);font-size:1rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.filtros button[aria-pressed="true"]{background:var(--a);color:var(--bg)}
+article[hidden]{display:none}
+.card{background-image:radial-gradient(14rem circle at var(--mx,-30rem) var(--my,-30rem),color-mix(in srgb,var(--a) 18%,transparent),transparent)}
+#topo{position:fixed;right:1rem;bottom:0;margin-bottom:1rem;padding-bottom:calc(.25rem + env(safe-area-inset-bottom,0px));z-index:14}
+#topo[hidden]{display:none}
+::selection{background:var(--a);color:var(--bg)}
+html{scrollbar-color:var(--a) var(--bg)}
+@media print{header,canvas,#topo,#barra,.filtros,.codigo,.btn{display:none!important}.rev,.linha .card{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.foto{display:block;width:100%;max-height:20rem;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+.enfeites{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.enfeites span{position:absolute;top:-3rem;animation:cai linear infinite;opacity:.75}
+@keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+.faixa{text-align:center;padding:.4rem 1rem;background:linear-gradient(90deg,var(--a),var(--b));color:var(--bg);font-weight:600;font-size:.85rem}
+.cal-topo{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.8rem}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.85rem}
+.dias span{padding:.4rem 0;border-radius:8px}
+.dias .marca{border:1px solid var(--b)}
+.dias .hoje{background:var(--a);color:var(--bg);font-weight:800}
+.enfeites[hidden]{display:none}
+@media print{.enfeites,.faixa,#alternar{display:none}}
+@media (prefers-reduced-motion:reduce){.enfeites{display:none}}
+.enfeites canvas{position:static;z-index:auto;width:100%;height:100%}
+.luzes{display:flex;justify-content:space-around;height:14px;overflow:hidden}
+.luzes i{width:8px;height:12px;border-radius:50%;background:#ffcf5c;box-shadow:0 0 8px currentColor;color:#ffcf5c;animation:pisca 2.4s ease-in-out infinite}
+.luzes i:nth-child(3n){background:#ff6b6b;color:#ff6b6b;animation-delay:.8s}
+.luzes i:nth-child(3n+1){background:#4fd8a0;color:#4fd8a0;animation-delay:1.6s}
+@keyframes pisca{50%{opacity:.35}}
+select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem;margin-left:.5rem}
+@media print{.luzes,select{display:none}}
+@media (max-width:30rem){header{padding:.4rem .5rem}header b{display:none}nav{gap:.6rem}}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:20rem}
+dialog::backdrop{background:#0008}
+.recrutador #fundo,.recrutador .enfeites,.recrutador .luzes,.recrutador .faixa,.recrutador .codigo,.recrutador #calendario{display:none}
+.recrutador *{animation:none!important}
+.recrutador .rev,.recrutador .linha .card{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+<div id="barra" aria-hidden="true"></div>
+<canvas id="fundo" aria-hidden="true"></canvas>
+<header>
+<b>Portfólio</b>
+<nav><a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#calendario">Calendário</a><a href="#contato">Contato</a><button id="tema" type="button">Mudar tema</button><button id="idioma" type="button" aria-label="Português / English">EN</button><button id="modo" type="button" aria-pressed="false">Modo recrutador</button><button id="ajuda" type="button" aria-label="Como navegar">? Como navegar</button></nav>
+</header>
+<a class="pular" href="#sobre">Pular para o conteúdo</a>
+<div class="faixa" id="faixa"></div>
+<div class="luzes" id="luzes" aria-hidden="true"></div>
+<div class="enfeites" id="enfeites" aria-hidden="true"></div>
+<main>
+<section id="sobre" class="hero">
+<div class="status">Disponível para vagas júnior</div>
+<div class="avatar" id="perfil-visual"><span><img id="perfil-img" src="assets/avatar.svg" alt="Ilustração tecnológica provisória, não representa a aparência real de Luis"></span></div><div class="perfil-opcoes"><label for="perfil-modo">Apresentação visual</label> <select id="perfil-modo"><option value="auto">Automático</option><option value="avatar">Avatar 2D</option><option value="foto">Fotografia</option></select><small id="perfil-aviso" role="status"></small></div>
+<h1>Luis Gustavo Amaral</h1>
+<p class="digita" id="digita">Desenvolvedor Front-End</p>
+<a class="btn cheio" href="mailto:amaralnumber23@gmail.com">Entrar em contato</a><a class="btn" href="curriculo.pdf" download>Baixar currículo</a><a class="btn" href="curriculo.pdf" target="_blank" rel="noopener">Visualizar / imprimir PDF</a><a class="btn" href="https://github.com/AmaralNumber23">Ver GitHub</a>
+<div class="codigo" aria-hidden="true"><div>● ● ● &nbsp; perfil.js</div><pre><i>const</i> dev = {
+  nome: <i>'Luis Gustavo'</i>,
+  cidade: <i>'Franca, SP'</i>,
+  foco: <i>'Front-End'</i>,
+  stack: [<i>'HTML'</i>, <i>'CSS'</i>, <i>'JS'</i>]
+};</pre></div>
+</section>
+<section class="rev">
+<h2>Sobre mim</h2>
+<p>Sou formando em Engenharia da Computação, de Franca, SP. Crio páginas responsivas com HTML, CSS e JavaScript e trago para o código a prática de levantar requisitos, testar sistemas e entender como uma operação funciona de verdade.</p>
+<div class="grade nums"><div class="card"><b data-n="3">3</b>projetos web em destaque</div><div class="card"><b data-n="28">28</b>colaboradores liderados</div><div class="card"><b data-n="160">160</b>horas de estágio</div><div class="card"><b data-n="94">94</b>horas de Front-End e UX/UI</div></div>
+</section>
+<section id="habilidades" class="rev">
+<h2>Habilidades</h2>
+<div class="grade"><div class="card"><h3>&lt;/&gt; Linguagens</h3><p>HTML5, CSS3 e JavaScript</p></div><div class="card"><h3>▦ Layout</h3><p>Flexbox, CSS Grid e responsividade</p></div><div class="card"><h3>✎ Design</h3><p>Figma e UI/UX</p></div><div class="card"><h3>⚙ Ferramentas</h3><p>Git, GitHub e VS Code</p></div></div>
+<p>Estudando: React, Node.js, .NET e PostgreSQL.</p>
+<p>Também: VS Code, responsividade, levantamento de requisitos, testes funcionais, documentação, ERP, Excel, redes, suporte técnico e microcontroladores.</p>
+<p>Idiomas: português nativo e inglês intermediário.</p>
+</section>
+<section id="projetos" class="rev">
+<h2>Projetos</h2>
+<div class="filtros" role="group" aria-label="Filtrar projetos"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="responsiv" aria-pressed="false">Responsivo</button><button type="button" data-f="Grid" aria-pressed="false">Grid</button><button type="button" data-f="Flexbox" aria-pressed="false">Flexbox</button></div>
+<div class="grade">
+<article class="card destaque"><img class="foto" alt="Página inicial da Bikcraft: bicicleta elétrica preta" src="assets/projeto-1.jpg"><p class="tags">★ Projeto em destaque</p><h3>Bikcraft</h3><p>Site responsivo desenvolvido com HTML e CSS.</p><p class="tags">HTML, CSS, responsividade</p><a class="btn cheio" href="https://amaralnumber23.github.io/amaralnumber23.bikcraft.github.oi/">Acessar site</a><a class="btn" href="https://github.com/AmaralNumber23/amaralnumber23.bikcraft.github.oi">Ver código</a></article>
+<article class="card"><img class="foto" alt="Imagem de lobo usada no site WildBeast" src="assets/projeto-2.jpg"><h3>Wildbeast</h3><p>Layout construído com CSS Grid.</p><p class="tags">CSS Grid</p><a class="btn cheio" href="https://amaralnumber23.github.io/wildbeast/">Acessar site</a><a class="btn" href="https://github.com/AmaralNumber23/wildbeast">Ver código</a></article>
+<article class="card"><img class="foto" alt="Imagem usada no site FlexBlog" src="assets/projeto-3.jpg"><h3>FlexBlog</h3><p>Layout de blog construído com Flexbox.</p><p class="tags">Flexbox</p><a class="btn cheio" href="https://amaralnumber23.github.io/FlexBlog.github.oi/">Acessar site</a><a class="btn" href="https://github.com/AmaralNumber23/FlexBlog.github.oi">Ver código</a></article>
+</div>
+<p>Também atuo como freelancer em desenvolvimento web e UI/UX.</p>
+<a class="btn" href="https://github.com/AmaralNumber23">Ver repositórios no GitHub</a>
+</section>
+<section class="rev">
+<h2>Trajetória</h2>
+<div class="linha">
+<div class="card"><h3>Carolla Ferraro, 2026</h3><p>Analista de processos: requisitos, testes, projeto de rastreabilidade com a LCS, integração de sistemas e liderança de 28 colaboradores em 10 frentes operacionais.</p></div>
+<div class="card"><h3>Street Walker, 2024 a 2026</h3><p>Planejamento de produção e compras com ERP e Excel.</p></div>
+<div class="card"><h3>Spessoto Calçados, 2022 a 2023</h3><p>Estoque, rotinas administrativas e apoio ao planejamento.</p></div>
+<div class="card"><h3>Polimaq, estágios de 160 h</h3><p>Sistemas embarcados, redes e suporte técnico.</p></div>
+<div class="card"><h3>UNIFRAN, 2021 a 2026</h3><p>Engenharia da Computação. TCC aprovado: aplicações de microcontroladores e sensores em sistemas de automação industrial (revisão bibliográfica). Colação prevista para março de 2027.</p></div>
+</div>
+</section>
+<section class="rev">
+<h2>TCC</h2>
+<div class="card"><h3>Aplicações de microcontroladores e sensores em sistemas de automação industrial</h3><p>Revisão bibliográfica, aprovada na UNIFRAN.</p></div>
+</section>
+<section class="rev">
+<h2>Cursos</h2>
+<div class="grade"><div class="card"><h3>Origamid</h3><p>Front-End e UX/UI Design (94 h), CSS Grid, Flexbox e UI Design.</p></div><div class="card"><h3>Fundação Bradesco</h3><p>Power BI e Segurança da Informação.</p></div></div>
+</section>
+<section id="calendario" class="rev">
+<h2>Calendário</h2>
+<div class="card"><div class="cal-topo"><button type="button" id="ant" aria-label="Mês anterior">‹</button><h3 id="mes"></h3><button type="button" id="prox" aria-label="Próximo mês">›</button></div>
+<div class="dias" id="dias"></div><div id="datas"></div><p id="proxima"></p><button type="button" id="alternar" aria-pressed="true">Enfeites ligados</button> <label>Prévia<select id="previa"><option value="">Automático</option><option value="11,25">Natal</option><option value="11,31">Ano Novo</option><option value="1,8">Carnaval</option><option value="2,28">Páscoa</option><option value="5,24">Junina</option><option value="9,31">Halloween</option></select></label></div>
+</section>
+<section id="contato" class="rev hero">
+<h2>Contato</h2>
+<p>Busco minha primeira oportunidade como desenvolvedor.</p>
+<a class="btn cheio" href="mailto:amaralnumber23@gmail.com">amaralnumber23@gmail.com</a>
+<a class="btn" href="https://wa.me/5516992991961">WhatsApp</a>
+<a class="btn" href="tel:+5516992991961">(16) 99299-1961</a>
+<a class="btn" href="https://www.linkedin.com/in/luis-gustavo-amaral-36426a328">LinkedIn</a>
+<a class="btn" href="https://github.com/AmaralNumber23">GitHub</a>
+<button class="btn" id="copiar" type="button" aria-live="polite">Copiar e-mail</button>
+</section>
+</main>
+<dialog id="guia" aria-labelledby="gt"><h3 id="gt">Como navegar</h3><p id="gx" aria-live="polite"></p><button type="button" id="gv">Voltar</button> <button type="button" id="ga">Avançar</button> <button type="button" id="gf">Fechar</button></dialog>
+<footer><p>Luis Gustavo Amaral Silva · Franca, SP</p><a href="mailto:amaralnumber23@gmail.com">E-mail</a> · <a href="https://github.com/AmaralNumber23">GitHub</a> · <a href="https://www.linkedin.com/in/luis-gustavo-amaral-36426a328">LinkedIn</a></footer>
+<button id="topo" type="button" aria-label="Voltar ao topo" hidden>↑</button>
+<script>
+const R=document.documentElement,calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(matchMedia('(prefers-color-scheme: light)').matches)R.dataset.theme='light';
+try{const t=localStorage.getItem('tema');if(t)R.dataset.theme=t}catch{}
+document.getElementById('tema').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('tema',R.dataset.theme)}catch{}};
+const fb=document.querySelectorAll('.filtros button');
+fb.forEach(b=>b.onclick=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('article.card').forEach(c=>c.hidden=!c.textContent.includes(b.dataset.f))});
+const topo=document.getElementById('topo');
+topo.onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>topo.hidden=scrollY<600,{passive:true});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+if(!calmo&&'IntersectionObserver'in window){
+R.classList.add('js');
+const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.rev').forEach(s=>o.observe(s));
+const el=document.getElementById('digita'),f=['Desenvolvedor Front-End','Engenheiro da Computação em formação','HTML, CSS e JavaScript'];
+let i=0,n=0,d=1;
+(function t(){n+=d;el.textContent=f[i].slice(0,n);let w=d>0?70:35;
+if(n===f[i].length){d=-1;w=1600}else if(n===0){d=1;i=(i+1)%f.length}
+setTimeout(t,w)})();
+document.querySelectorAll('article.card').forEach(c=>{
+c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+c.onpointerleave=()=>c.style.transform=''});
+}
+const cv=document.getElementById('fundo'),x=cv.getContext('2d');let P=[];
+function medir(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:Math.min(70,innerWidth/14|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,u:Math.random()-.5,v:Math.random()-.5}))}
+function desenhar(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle=x.strokeStyle=getComputedStyle(R).getPropertyValue('--a');
+P.forEach((p,k)=>{if(!calmo){p.x=(p.x+p.u*.5+cv.width)%cv.width;p.y=(p.y+p.v*.5+cv.height)%cv.height}
+x.globalAlpha=.6;x.fillRect(p.x,p.y,2,2);
+for(let j=k+1;j<P.length;j++){const q=P[j],h=Math.hypot(p.x-q.x,p.y-q.y);if(h<110){x.globalAlpha=(1-h/110)*.3;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+if(!calmo)requestAnimationFrame(desenhar)}
+const links=[...document.querySelectorAll('nav a')];
+function rolar(){const max=R.scrollHeight-innerHeight;document.getElementById('barra').style.width=(max>0?scrollY/max*100:0)+'%';
+let atual=links[0];links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<innerHeight*.4)atual=a});
+links.forEach(a=>a.classList.toggle('ativo',a===atual))}
+addEventListener('scroll',rolar,{passive:true});rolar();
+let largura=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==largura){largura=innerWidth;medir();if(calmo)desenhar()}});medir();desenhar();
+document.getElementById('copiar').onclick=async e=>{const bt=e.currentTarget;try{await navigator.clipboard.writeText('amaralnumber23@gmail.com');bt.textContent='E-mail copiado ✓'}catch{bt.textContent='Toque no e-mail para enviar'}};
+if(!calmo&&'IntersectionObserver'in window){const v=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;v.unobserve(e.target);e.target.classList.add('on');const b=e.target.querySelector('b[data-n]');if(b){const t0=performance.now();(function c(t){const p=Math.max(0,Math.min(1,(t-t0)/1200));b.textContent=Math.round(p*b.dataset.n);if(p<1)requestAnimationFrame(c)})(t0)}}));document.querySelectorAll('.linha .card,.nums .card').forEach(c=>v.observe(c))}
+</script>
+<script id="cal">
+// Aniversário do programador: preencher como [mês, dia], por exemplo [3, 15]
+const ANIVERSARIO=[8,30];
+function pascoa(a){const g=a%19,c=a/100|0,h=(c-(c/4|0)-((8*c+13)/25|0)+19*g+15)%30,i=h-(h/28|0)*(1-(29/(h+1)|0)*((21-g)/11|0)),j=(a+(a/4|0)+i+2-c+(c/4|0))%7,l=i-j,m=3+((l+40)/44|0);return new Date(a,m-1,l+28-31*(m/4|0))}
+const mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const domingo=(a,m,n)=>new Date(a,m,1+(7-new Date(a,m,1).getDay())%7+7*(n-1));
+function datasDoAno(a){const L=[],add=(d,t,f)=>L.push({d,t,f}),fx=(m,d,t,f)=>add(new Date(a,m-1,d),t,f),P=pascoa(a);
+[[1,1,'Confraternização Universal'],[4,21,'Tiradentes'],[5,1,'Dia do Trabalho'],[9,7,'Independência do Brasil'],[10,12,'Nossa Senhora Aparecida'],[11,2,'Finados'],[11,15,'Proclamação da República'],[11,20,'Consciência Negra'],[12,25,'Natal']].forEach(x=>fx(...x,'Feriado nacional'));
+add(mais(P,-47),'Carnaval','Ponto facultativo');add(mais(P,-2),'Sexta-feira Santa','Feriado');add(P,'Páscoa','Data comemorativa');add(mais(P,60),'Corpus Christi','Ponto facultativo');
+[[3,8,'Dia da Mulher'],[6,12,'Dia dos Namorados'],[6,24,'São João'],[10,31,'Halloween'],[12,24,'Véspera de Natal'],[12,31,'Véspera de Ano Novo']].forEach(x=>fx(...x,'Data comemorativa'));
+add(domingo(a,4,2),'Dia das Mães','Data comemorativa');add(domingo(a,7,2),'Dia dos Pais','Data comemorativa');add(new Date(a,0,256),'Dia do Programador','Data comemorativa');
+if(ANIVERSARIO)fx(...ANIVERSARIO,'Aniversário do Luis Gustavo','Aniversário');
+return L.sort((x,y)=>x.d-y.d)}
+function tema(h){const a=h.getFullYear(),m=h.getMonth()+1,d=h.getDate(),n=m*100+d,P=pascoa(a),entre=(i,f)=>h>=i&&h<=f;
+if(ANIVERSARIO&&m===ANIVERSARIO[0]&&d===ANIVERSARIO[1])return['Hoje é aniversário do Luis Gustavo!','🎂🎈🎉'];
+if(n===501)return['Dia do Trabalho','⚙️🛠️'];
+if(n===907)return['Independência do Brasil','🇧🇷✨'];
+if(n>=1201&&n<=1226)return['Feliz Natal!','❄️🎄🎁⭐'];
+if(n>=1227||n<=106)return['Feliz Ano Novo!','🎆✨🥂🎇'];
+if(entre(mais(P,-51),mais(P,-46)))return['É Carnaval!','🎭🎊🎉'];
+if(entre(mais(P,-7),P))return['Feliz Páscoa!','🐰🥚🌷'];
+if(m===6)return['Temporada de festa junina','🌽🔥🎏'];
+if(n>=1025&&n<=1031)return['Halloween','🎃🦇👻'];
+if(n>=1221||n<320)return['É verão','☀️🌴'];
+if(n<621)return['É outono','🍂🍁'];
+if(n<922)return['É inverno','❄️🧣'];
+return['É primavera','🌸🌼🦋']}
+const agora=()=>{const[a,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()).split('-').map(Number);return new Date(a,m-1,d)};
+let hoje,ver;
+const $=i=>document.getElementById(i);
+function calendario(){const a=ver.getFullYear(),m=ver.getMonth(),L=datasDoAno(a).filter(x=>x.d.getMonth()===m);
+$('mes').textContent=ver.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+let h=['D','S','T','Q','Q','S','S'].map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat(ver.getDay());
+for(let d=1;d<=new Date(a,m+1,0).getDate();d++){const k=new Date(a,m,d);h+='<span class="'+(+k===+hoje?'hoje':L.some(x=>+x.d===+k)?'marca':'')+'">'+d+'</span>'}
+$('dias').innerHTML=h;$('datas').innerHTML=L.map(x=>'<p><b>'+x.d.getDate()+'</b> · '+x.t+' ('+x.f+')</p>').join('')}
+function atualizar(){const n=agora();if(+n===+hoje)return;hoje=n;ver=new Date(n.getFullYear(),n.getMonth(),1);
+const[texto,icones]=tema(hoje),E=[...new Intl.Segmenter().segment(icones)].map(x=>x.segment);
+const doDia=datasDoAno(hoje.getFullYear()).filter(x=>+x.d===+hoje).map(x=>x.t);
+$('faixa').textContent=texto+(doDia.length?' · Hoje: '+doDia.join(', '):'');
+$('enfeites').innerHTML=Array.from({length:16},(_,i)=>'<span style="left:'+(i*6.3)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+E[i%E.length]+'</span>').join('');
+const prox=[...datasDoAno(hoje.getFullYear()),...datasDoAno(hoje.getFullYear()+1)].find(x=>x.d>hoje),faltam=Math.round((prox.d-hoje)/864e5);
+$('proxima').textContent='Próxima data: '+prox.t+(faltam===1?', amanhã':', em '+faltam+' dias');
+efeitos(texto);calendario()}
+let quadro;
+function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';cancelAnimationFrame(quadro);
+$('luzes').innerHTML=natal||novo?'<i></i>'.repeat(18):'';$('luzes').className=natal||novo?'luzes':'';
+if(!(natal||novo)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.createElement('canvas'),g=c.getContext('2d');$('enfeites').replaceChildren(c);
+let W=c.width=innerWidth,H=c.height=innerHeight;const r=Math.random;
+const F=Array.from({length:Math.min(130,W/6|0)},(_,i)=>({x:r()*W,y:r()*H,z:.3+r()*.7,f:r()*6,ouro:i%9===0}));let E=[],ult=0;
+(function passo(t){if(!c.isConnected)return;quadro=requestAnimationFrame(passo);if($('enfeites').hidden||document.hidden||R.classList.contains('recrutador'))return;if(W!==innerWidth||H!==innerHeight){W=c.width=innerWidth;H=c.height=innerHeight}g.clearRect(0,0,W,H);
+if(natal)F.forEach(n=>{n.y=(n.y+n.z*.9)%H;n.x=(n.x+Math.sin(t/1400+n.f)*n.z*.4+W)%W;g.globalAlpha=n.z*.7;g.fillStyle=n.ouro?'#ffcf5c':getComputedStyle(document.documentElement).getPropertyValue('--soft');g.beginPath();g.arc(n.x,n.y,n.z*3,0,7);g.fill()});
+else{if(t-ult>1100){ult=t;const x=W*(.15+r()*.7),y=H*(.12+r()*.35),cor=['#ffcf5c','#d9e1f2','#8b7bff','#35d6e8'][r()*4|0];for(let k=0;k<36;k++){const a=k/36*6.283,v=1+r()*1.8;E.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,vida:1,cor})}}
+E=E.filter(q=>(q.vida-=.012)>0);E.forEach(q=>{q.x+=q.u;q.y+=q.v+=.018;g.globalAlpha=q.vida*.8;g.fillStyle=q.cor;g.fillRect(q.x,q.y,2.5,2.5)})}})(0)}
+$('previa').onchange=e=>{if(!e.target.value){hoje=null;atualizar();return}
+const[m,d]=e.target.value.split(',').map(Number),P=pascoa(hoje.getFullYear()),[texto,icones]=tema(m===1?mais(P,-47):m===2?P:new Date(hoje.getFullYear(),m,d)),I=[...new Intl.Segmenter().segment(icones)].map(x=>x.segment);
+$('faixa').textContent='Prévia: '+texto;$('enfeites').innerHTML=I.concat(I,I).map((x,i,a)=>'<span style="left:'+(i*100/a.length)+'%;animation-duration:'+(9+i*7%8)+'s;animation-delay:-'+(i*5%13)+'s">'+x+'</span>').join('');efeitos(texto)};
+$('alternar').onclick=e=>{const c=$('enfeites');c.hidden=!c.hidden;$('luzes').hidden=c.hidden;try{localStorage.setItem('enfeites',c.hidden?'0':'1')}catch{};e.currentTarget.textContent=c.hidden?'Enfeites desligados':'Enfeites ligados';e.currentTarget.setAttribute('aria-pressed',!c.hidden)};
+$('ant').onclick=()=>{ver=new Date(ver.getFullYear(),ver.getMonth()-1,1);calendario()};
+$('prox').onclick=()=>{ver=new Date(ver.getFullYear(),ver.getMonth()+1,1);calendario()};
+atualizar();try{if(localStorage.getItem('enfeites')==='0')$('alternar').click()}catch{};setInterval(atualizar,60000);
+</script>
+<script>
+{const P=['Use o menu do topo para ir a cada seção.','“Modo recrutador” mostra o site sem efeitos, direto ao conteúdo.','Em Projetos, filtre por tecnologia e abra o site ou o código.','“Mudar tema” alterna entre claro e escuro.','No Calendário, veja as datas, teste os temas ou desligue os enfeites.','Em Contato, use e-mail, WhatsApp, telefone, LinkedIn ou GitHub.'],$=i=>document.getElementById(i);let n=0;
+const ver=()=>{$('gx').textContent=(n+1)+'/'+P.length+': '+P[n];$('gv').disabled=!n;$('ga').disabled=n===P.length-1};
+$('ajuda').onclick=()=>{n=0;ver();$('guia').showModal()};$('ga').onclick=()=>{n++;ver()};$('gv').onclick=()=>{n--;ver()};$('gf').onclick=()=>$('guia').close()}
+</script>
+<script>
+{const b=document.getElementById('modo'),usar=v=>{document.documentElement.classList.toggle('recrutador',v);b.setAttribute('aria-pressed',v);b.textContent=v?'Modo completo':'Modo recrutador'};
+let v=false;try{v=localStorage.getItem('modo')==='1'}catch{}usar(v);
+b.onclick=()=>{v=!v;usar(v);try{localStorage.setItem('modo',v?'1':'0')}catch{}}}
+</script>
+<script>
+{const D=`Portfólio=Portfolio;Sobre=About;Habilidades=Skills;Projetos=Projects;Calendário=Calendar;Contato=Contact;Mudar tema=Theme;Modo recrutador=Recruiter mode;Modo completo=Full mode;Pular para o conteúdo=Skip to content;Disponível para vagas júnior=Open to junior roles;Desenvolvedor Front-End=Front-End Developer;Entrar em contato=Get in touch;Baixar currículo=Download résumé (Portuguese);Ver GitHub=View GitHub;Sobre mim=About me;projetos web em destaque=featured web projects;colaboradores liderados=people led;horas de estágio=internship hours;horas de Front-End e UX/UI=hours of Front-End and UX/UI;</> Linguagens=</> Languages;✎ Design=✎ Design;⚙ Ferramentas=⚙ Tools;HTML5, CSS3 e JavaScript=HTML5, CSS3 and JavaScript;Flexbox, CSS Grid e responsividade=Flexbox, CSS Grid and responsive design;Figma e UI/UX=Figma and UI/UX;Git, GitHub e VS Code=Git, GitHub and VS Code;Estudando: React, Node.js, .NET e PostgreSQL.=Studying: React, Node.js, .NET and PostgreSQL.;Idiomas: português nativo e inglês intermediário.=Languages: native Portuguese, intermediate English.;Todos=All;Responsivo=Responsive;★ Projeto em destaque=★ Featured project;Site responsivo desenvolvido com HTML e CSS.=Responsive website built with HTML and CSS.;HTML, CSS, responsividade=HTML, CSS, responsive design;Acessar site=Live site;Ver código=Source code;Layout construído com CSS Grid.=Layout built with CSS Grid.;Layout de blog construído com Flexbox.=Blog layout built with Flexbox.;Também atuo como freelancer em desenvolvimento web e UI/UX.=I also freelance in web development and UI/UX.;Ver repositórios no GitHub=See repositories on GitHub;Trajetória=Experience;Planejamento de produção e compras com ERP e Excel.=Production planning and purchasing with ERP and Excel.;Estoque, rotinas administrativas e apoio ao planejamento.=Inventory, administrative routines and planning support.;Sistemas embarcados, redes e suporte técnico.=Embedded systems, networks and technical support.;Cursos=Courses;Power BI e Segurança da Informação.=Power BI and Information Security.;Enfeites ligados=Decorations on;Enfeites desligados=Decorations off;Prévia=Preview;Automático=Automatic;Natal=Christmas;Ano Novo=New Year;Carnaval=Carnival;Páscoa=Easter;Junina=June Festival;Busco minha primeira oportunidade como desenvolvedor.=I am looking for my first developer role.;Copiar e-mail=Copy email;Como navegar=How to navigate;Voltar=Back;Avançar=Next;Fechar=Close`;
+const M=new Map(D.split(';').map(x=>x.split('=')));
+M.set('Sou formando em Engenharia da Computação, de Franca, SP. Crio páginas responsivas com HTML, CSS e JavaScript e trago para o código a prática de levantar requisitos, testar sistemas e entender como uma operação funciona de verdade.','I am a final-year Computer Engineering student from Franca, Brazil. I build responsive pages with HTML, CSS and JavaScript, and bring hands-on practice in gathering requirements, testing systems and understanding how an operation really works.');
+M.set('Também: VS Code, responsividade, levantamento de requisitos, testes funcionais, documentação, ERP, Excel, redes, suporte técnico e microcontroladores.','Also: VS Code, responsive design, requirements gathering, functional testing, documentation, ERP, Excel, networks, technical support and microcontrollers.');
+M.set('Analista de processos: requisitos, testes, projeto de rastreabilidade com a LCS, integração de sistemas e liderança de 28 colaboradores em 10 frentes operacionais.','Process analyst: requirements, testing, a traceability project with LCS, systems integration and leadership of 28 people across 10 operational areas.');
+M.set('Engenharia da Computação. TCC aprovado: aplicações de microcontroladores e sensores em sistemas de automação industrial (revisão bibliográfica). Colação prevista para março de 2027.','Computer Engineering. Approved final paper: microcontrollers and sensors in industrial automation (literature review). Graduation ceremony expected in March 2027.');
+const O=new Map(),b=document.getElementById('idioma');let en=false,obs;
+function no(n){const t=n.textContent.trim(),v=M.get(t);if(v&&v!==t&&!n.parentElement.closest('script')){const orig=n.textContent;O.set(n,[orig,orig.replace(t,v)]);n.textContent=orig.replace(t,v)}}
+function varrer(r){if(r.nodeType===3)return no(r);const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())no(n)}
+function usar(v){en=v;document.documentElement.lang=v?'en':'pt-BR';b.textContent=v?'PT':'EN';
+if(v){varrer(document.body);obs=new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(varrer)));obs.observe(document.body,{childList:true,subtree:true})}
+else{obs&&obs.disconnect();O.forEach(([o,t],n)=>{if(n.textContent===t)n.textContent=o});O.clear()}}
+b.onclick=()=>{usar(!en);try{localStorage.setItem('idioma',en?'en':'pt')}catch{}};
+let s;try{s=localStorage.getItem('idioma')}catch{}if(s==='en')usar(true)}
+</script>
+<script src="assets/evolucao.js"></script>
+</body>
+
+</html>

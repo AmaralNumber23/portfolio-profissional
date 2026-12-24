@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amaralnumber23.github.io/sitemap.xml
