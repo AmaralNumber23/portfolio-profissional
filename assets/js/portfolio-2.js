@@ -44,7 +44,7 @@ efeitos(texto);calendario()}
 let quadro;
 function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';document.documentElement.dataset.seasonKey=natal?'natal':novo?'novo':texto==='É Carnaval!'?'carnaval':texto==='Feliz Páscoa!'?'pascoa':texto==='Temporada de festa junina'?'junina':texto==='Halloween'?'halloween':'';document.getElementById('faixa').hidden=texto==='Portfólio profissional';cancelAnimationFrame(quadro);
 $('luzes').innerHTML=natal?'<i></i>'.repeat(44):'';$('luzes').className=natal?'luzes':'';
-if(!(natal||novo)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!natal||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.createElement('canvas'),g=c.getContext('2d');if(!g)return;$('enfeites').replaceChildren(c);
 let W=c.width=innerWidth,H=c.height=innerHeight;const r=Math.random;
 const F=Array.from({length:Math.min(W<760?90:200,Math.max(45,W/5|0))},(_,i)=>({x:r()*W,y:r()*H,z:.3+r()*.7,f:r()*6,ouro:i%9===0}));let E=[],ult=0;
