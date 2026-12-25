@@ -43,7 +43,7 @@ $('proxima').textContent='Próxima data: '+prox.t+(faltam===1?', amanhã':', em 
 efeitos(texto);calendario()}
 let quadro;
 function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';document.documentElement.dataset.seasonKey=natal?'natal':novo?'novo':texto==='É Carnaval!'?'carnaval':texto==='Feliz Páscoa!'?'pascoa':texto==='Temporada de festa junina'?'junina':texto==='Halloween'?'halloween':'';document.getElementById('faixa').hidden=texto==='Portfólio profissional';cancelAnimationFrame(quadro);
-$('luzes').innerHTML=natal||novo?'<i></i>'.repeat(44):'';$('luzes').className=natal||novo?'luzes':'';
+$('luzes').innerHTML=natal?'<i></i>'.repeat(44):'';$('luzes').className=natal?'luzes':'';
 if(!(natal||novo)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.createElement('canvas'),g=c.getContext('2d');if(!g)return;$('enfeites').replaceChildren(c);
 let W=c.width=innerWidth,H=c.height=innerHeight;const r=Math.random;
