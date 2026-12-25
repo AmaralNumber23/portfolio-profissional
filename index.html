@@ -74,6 +74,21 @@ html[data-theme="light"] main .btn.cheio{background:#5143bd!important;color:#fff
 html[data-theme="light"] #contato .contact-message label{font-weight:600}
 @media(max-width:760px){html[data-theme="light"] main>section:not(#ny-countdown):not(#presepio-natal){background:#f9fbff!important;border-radius:16px}}
 @media print{html[data-theme="light"] main>section{background:white!important}}
+</style><style id="newyear-v87">
+#ny-countdown{border-radius:clamp(18px,3vw,32px);background:radial-gradient(ellipse at 50% 0,#b38a3930,transparent 55%),linear-gradient(145deg,#151b2c,#080b15);overflow:hidden}
+#ny-countdown::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,#ffe7a309 48%,transparent 70%);z-index:-1}
+#ny-countdown .ny-year{font-variant-numeric:lining-nums;letter-spacing:.015em}
+#ny-countdown .ny-clock>div{border-radius:16px;position:relative;overflow:hidden}
+#ny-countdown .ny-clock>div::before{content:"";position:absolute;inset:0 15% auto;height:1px;background:linear-gradient(90deg,transparent,#ffe6aa,transparent)}
+#ny-countdown .ny-toast{width:clamp(180px,30vw,290px);filter:drop-shadow(0 5px 16px #dca94c66)}
+#ny-countdown .ny-toast svg{overflow:visible}
+#ny-countdown .ny-bubble{filter:drop-shadow(0 0 1px #ffe3a8)}
+#ny-countdown .ny-message{letter-spacing:.015em}
+html[data-theme="light"] #ny-countdown .ny-year{background:linear-gradient(#9b6a23,#b7812f 40%,#76501c 60%,#b68a3b);background-clip:text;-webkit-background-clip:text;color:transparent;filter:none}
+html[data-theme="light"] #ny-countdown .ny-kicker{border-color:#b38b4c}
+html[data-theme="light"] #ny-countdown .ny-toast{background:radial-gradient(ellipse,#b48a3c22,transparent 70%);filter:drop-shadow(0 3px 8px #74521f55)}
+@media(max-width:480px){#ny-countdown .ny-toast{width:180px}#ny-countdown .ny-clock>div{border-radius:10px}#ny-countdown .ny-year{font-size:clamp(56px,18vw,100px)}}
+@media(prefers-reduced-motion:reduce){#ny-countdown *{animation:none!important;transition:none!important}}
 </style></head>
 <body><a class="skip-content" href="#sobre">Ir para o conteúdo</a>
 <div id="barra" aria-hidden="true"></div>
