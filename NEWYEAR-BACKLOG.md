@@ -20,3 +20,7 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 - V93: JS validado sintaticamente; atualização de números apenas quando mudam, proteção canvas, estado de celebração.
 - V94–V101: CSS agrupado em um commit: leitura, telas estreitas, contraste claro/escuro, ocultação do relógio na virada, cristal, enquadramento e acessibilidade.
 - V102: este registro. Testes e inspeção visual ainda necessários; nenhuma pendência fotográfica encerrada.
+
+## 25/12/2026 — V104/V105
+- V104 (`c539c6d`): CI e Pages concluídos com sucesso: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835670015 e https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835668676. Smoke test Chromium em oito larguras, duas prévias de Ano Novo no tema claro, movimento reduzido; não equivale a inspeção visual.
+- V105 (`ef4c499`): adicionada captura e verificação de overflow no tema escuro em oito larguras. Resultado ainda pendente. Artes 4K, auditoria Lighthouse e inspeção humana/visual permanecem abertas.
