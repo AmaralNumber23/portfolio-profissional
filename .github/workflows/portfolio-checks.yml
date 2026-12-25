@@ -80,12 +80,16 @@ jobs:
                 if(second!=='light') await page.locator('#tema').click();
                 assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
                 for(const season of ['11,26','11,31']){
-                  if(await page.locator('#previa option[value="'+season+'"]').count()){
+                  assert.equal(await page.locator('#previa option[value="'+season+'"]').count(),1,`Missing seasonal preview ${season}`);
+                  {
                     await page.locator('#previa').selectOption(season);
                     await page.locator('#ny-countdown').waitFor({state:'visible'});
                     assert(await page.locator('#sobre h1').isVisible());
                     assert(await page.locator('#projetos').isVisible());
                     assert(await page.locator('#contato').isVisible());
+                    assert((await page.locator('#ny-countdown .ny-year').textContent()).trim()==='2027');
+                    assert(await page.locator('#ny-countdown .ny-clock').isVisible());
+                    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,`Overflow at ${width}, ${season}`);
                   }
                 }
                 assert.deepEqual(errors,[]);
