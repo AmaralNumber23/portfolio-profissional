@@ -43,7 +43,7 @@ html[data-theme="light"] #ny-film{opacity:.24!important;mix-blend-mode:screen;ba
 html[data-theme="light"] #ny-film:after{background:linear-gradient(#f7f8fc55,#f7f8fc88)}
 html[data-theme="light"] #christmas-world{opacity:.36!important;mix-blend-mode:multiply}
 html[data-theme="light"] #newyear-sky{opacity:.65!important;mix-blend-mode:normal!important}
-html[data-theme="light"] header{background:#f7f8fcf2!important;color:var(--ink)}
+html[data-theme="light"] body>header{background:#f7f8fcf2!important;color:var(--ink)}
 html[data-theme="light"] main section>h2{color:#252b49!important;text-shadow:none!important}
 html[data-theme="light"] main .card,html[data-theme="light"] .codigo{background-color:#fff;color:var(--ink);border-color:var(--line)}
 html[data-theme="light"] #sobre h1{background:none!important;color:#28215f!important;-webkit-text-fill-color:currentColor}
@@ -52,8 +52,8 @@ html[data-theme="light"] #ny-countdown{color-scheme:light;--ink:#47331b;--soft:#
 html[data-theme="light"] #ny-countdown :is(h2,.ny-kicker,.ny-message){color:#74521f!important}
 html[data-theme="light"] #ny-countdown .ny-clock>div{background:linear-gradient(#fff9eb,#f5e8cd);border-color:#c9a86b}
 html[data-theme="light"] #ny-countdown .ny-clock :is(strong,small){color:#74521f}
-html[data-theme="light"] #presepio-natal{--ink:#fff0cf;--soft:#e9d5ad;color:#fff0cf}
-html[data-theme="light"] #presepio-natal :is(h2,p){color:#fff0cf!important}
+html[data-theme="light"][data-festa="natal"] #presepio-natal{--ink:#49351d;--soft:#695334;color:#49351d;background:linear-gradient(145deg,#fffdf8,#f6ead3)!important;box-shadow:0 16px 45px #59432120}
+html[data-theme="light"] #presepio-natal header{background:transparent!important;border:0;backdrop-filter:none;position:static;padding:0;color:#49351d}html[data-theme="light"] #presepio-natal :is(h2,p,figcaption,header span){color:#694719!important;text-shadow:none!important}html[data-theme="light"] #presepio-natal h2::before,html[data-theme="light"] #presepio-natal h2::after{display:none}
 html.js .linha .card:not([hidden]),html.js .nums .card:not([hidden]){opacity:1!important;visibility:visible!important;transform:none!important}
 </style></head>
 <body><a class="skip-content" href="#sobre">Ir para o conteúdo</a>
