@@ -41,7 +41,13 @@ html[data-theme="light"] body{background:linear-gradient(135deg,#f8f9ff,#edf2fa 
 html[data-theme="light"] main,html[data-theme="light"] main>section:not(#ny-countdown):not(#presepio-natal),html[data-theme="light"] #sobre{background:transparent!important;box-shadow:none}
 html[data-theme="light"] #ny-film{opacity:.24!important;mix-blend-mode:screen;background:#f7f8fc}
 html[data-theme="light"] #ny-film:after{background:linear-gradient(#f7f8fc55,#f7f8fc88)}
-html[data-theme="light"] #christmas-world{opacity:.36!important;mix-blend-mode:multiply}
+html[data-theme="light"][data-festa="natal"] #christmas-world{opacity:1!important;mix-blend-mode:normal;background:#dce9f4!important}
+html[data-theme="light"][data-festa="natal"] #christmas-world::before{background:linear-gradient(180deg,#dce9f433,#f4f7fb22),url('./assets/montanhas.png') center 38%/cover no-repeat!important;filter:brightness(1.65) saturate(.8)}
+html[data-theme="light"][data-festa="natal"] #christmas-world .photo-flight,html[data-theme="light"][data-festa="natal"] #christmas-world .real-tree{opacity:1!important;filter:drop-shadow(0 5px 10px #172b4540)}
+html[data-theme="light"][data-festa="natal"] main>section:not(#presepio-natal):not(#ny-countdown){background:linear-gradient(90deg,transparent,#f7f8fce8 18%,#f7f8fce8 82%,transparent)!important;border:0}
+html[data-theme="light"][data-festa="natal"] #sobre{background:radial-gradient(ellipse at center,#f7f8fcf5 25%,#f7f8fccc 55%,transparent 78%)!important}
+html[data-theme="light"][data-festa="natal"] #presepio-natal h2{background:none!important;-webkit-text-fill-color:#694719!important}
+@media(max-width:760px){html[data-theme="light"][data-festa="natal"] main>section:not(#presepio-natal):not(#ny-countdown){background:#f7f8fce8!important;border-radius:18px}}
 html[data-theme="light"] #newyear-sky{opacity:.65!important;mix-blend-mode:normal!important}
 html[data-theme="light"] body>header{background:#f7f8fcf2!important;color:var(--ink)}
 html[data-theme="light"] main section>h2{color:#252b49!important;text-shadow:none!important}
