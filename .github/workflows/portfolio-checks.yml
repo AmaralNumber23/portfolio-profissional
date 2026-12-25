@@ -70,6 +70,22 @@ jobs:
                 assert((await page.locator('#cal-result').textContent()).trim());
                 await page.locator('#idioma').click();
                 assert((await page.locator('html').getAttribute('lang')).startsWith('en'));
+                await page.locator('#tema').click();
+                const first=await page.locator('html').getAttribute('data-theme');
+                await page.locator('#tema').click();
+                const second=await page.locator('html').getAttribute('data-theme');
+                assert.notEqual(first,second);
+                if(second!=='light') await page.locator('#tema').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+                for(const season of ['11,26','11,31']){
+                  if(await page.locator('#previa option[value="'+season+'"]').count()){
+                    await page.locator('#previa').selectOption(season);
+                    await page.locator('#ny-countdown').waitFor({state:'visible'});
+                    assert(await page.locator('#sobre h1').isVisible());
+                    assert(await page.locator('#projetos').isVisible());
+                    assert(await page.locator('#contato').isVisible());
+                  }
+                }
                 assert.deepEqual(errors,[]);
                 const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
                 console.log({width,overflow});
