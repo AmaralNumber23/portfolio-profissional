@@ -54,12 +54,14 @@ jobs:
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           (async()=>{
+            require('node:fs').mkdirSync('screenshots',{recursive:true});
             const browser=await chromium.launch({headless:true});
             try {
-              for(const width of [320,375,390,768,1024,1440,1920]){
+              for(const width of [320,375,390,768,1024,1440,1920,2560]){
                 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
                 await page.route('https://**/*',route=>route.abort());
                 const errors=[];
+                await page.clock.install({time:new Date('2026-12-28T15:00:00Z')});
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
                 await page.locator('#sobre h1').waitFor();
@@ -89,8 +91,18 @@ jobs:
                 assert.deepEqual(errors,[]);
                 const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
                 console.log({width,overflow});
+                assert(overflow<=1,`Horizontal overflow at ${width}: ${overflow}`);
+                await page.screenshot({path:`screenshots/newyear-${width}.png`,fullPage:true,animations:'disabled'});
                 await page.close();
               }
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-screenshots
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 7
