@@ -121,6 +121,23 @@ html[data-theme="light"].ny-active #ny-countdown .ny-glass path[fill="none"]{str
 html[data-theme="light"].ny-active #ny-countdown .ny-glass path[fill="url(#ny-gold)"]{opacity:1}
 html[data-theme="light"].ny-active #ny-countdown .ny-bubble{fill:#fff9e6;stroke:#8d5b1b;stroke-width:.25}
 html[data-theme="light"].ny-active #ny-countdown .ny-toast{filter:drop-shadow(0 5px 4px #63451f55);background:radial-gradient(ellipse,#c8a66b55,transparent 72%)}
+</style><style id="newyear-v90">
+html.ny-active #ny-countdown{padding:clamp(28px,5vw,64px) clamp(12px,4vw,48px);box-sizing:border-box;max-width:100%;overflow:hidden}
+html.ny-active #ny-countdown .ny-year{font-size:clamp(70px,13vw,180px);line-height:1.04;margin:.12em 0}
+html.ny-active #ny-countdown .ny-heading{font-size:clamp(19px,2.6vw,34px);line-height:1.3}
+html.ny-active #ny-countdown .ny-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vw,20px);width:min(100%,720px);margin:24px auto}
+html.ny-active #ny-countdown .ny-clock>div{min-width:0;padding:clamp(10px,2vw,24px) 3px}
+html.ny-active #ny-countdown .ny-clock strong{font-size:clamp(25px,5vw,70px);font-variant-numeric:tabular-nums;line-height:1.15}
+html.ny-active #ny-countdown .ny-clock small{font-size:clamp(9px,1.2vw,13px);letter-spacing:.08em}
+html.ny-active #ny-countdown .ny-toast{width:min(100%,390px);margin:8px auto 12px;position:relative}
+html.ny-active #ny-countdown .ny-toast svg{width:100%;height:auto;display:block}
+html.ny-active #ny-countdown .ny-message{font-size:clamp(15px,1.8vw,21px);line-height:1.65;max-width:42ch;margin:12px auto}
+html.ny-active #ny-countdown .ny-ribbon{font-size:clamp(9px,1.2vw,12px);line-height:1.6;letter-spacing:.1em}
+html.ny-active #ny-countdown .ny-ribbon::before,html.ny-active #ny-countdown .ny-ribbon::after{flex:0 1 70px}
+html.ny-active #ny-countdown .ny-glass{filter:drop-shadow(0 2px 2px #0005)}
+html[data-theme="light"].ny-active #ny-countdown .ny-glass{filter:drop-shadow(0 2px 2px #68461c55)}
+@media(max-width:480px){html.ny-active #ny-countdown .ny-toast{width:min(100%,300px)}html.ny-active #ny-countdown .ny-clock{gap:6px}html.ny-active #ny-countdown .ny-clock>div{border-radius:10px}html.ny-active #ny-countdown .ny-ribbon{gap:5px}}
+@media(prefers-reduced-motion:reduce){html.ny-active #ny-countdown *,html.ny-active #ny-countdown *::before,html.ny-active #ny-countdown *::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><a class="skip-content" href="#sobre">Ir para o conteúdo</a>
 <div id="barra" aria-hidden="true"></div>
