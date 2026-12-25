@@ -15,3 +15,8 @@ Autorização permanente do Gustavo: executar melhorias sem nova aprovação, pr
 - [ ] Registrar screenshots, commits, resultados CI e publicação efetiva; não prometer 100% sem evidência.
 ## Bloqueios atuais
 Integração binária de novas imagens e inspeção visual avançada indisponíveis nesta sessão. V89/V90 enviados; confirmação visual pendente. Priorizar tarefas viáveis e retomar bloqueadas posteriormente.
+
+## V93–V102 — revisão incremental
+- V93: JS validado sintaticamente; atualização de números apenas quando mudam, proteção canvas, estado de celebração.
+- V94–V101: CSS agrupado em um commit: leitura, telas estreitas, contraste claro/escuro, ocultação do relógio na virada, cristal, enquadramento e acessibilidade.
+- V102: este registro. Testes e inspeção visual ainda necessários; nenhuma pendência fotográfica encerrada.
