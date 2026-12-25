@@ -4,15 +4,15 @@ if(matchMedia('(prefers-color-scheme: light)').matches)R.dataset.theme='light';
 try{const t=localStorage.getItem('tema');if(t)R.dataset.theme=t}catch{}
 document.getElementById('tema').onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('tema',R.dataset.theme)}catch{}};
 const fb=document.querySelectorAll('.filtros button');
-fb.forEach(b=>b.onclick=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('article.card').forEach(c=>c.hidden=!c.textContent.includes(b.dataset.f))});
+fb.forEach(b=>b.onclick=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('#projetos article.card').forEach(c=>c.hidden=!c.textContent.includes(b.dataset.f))});
 const topo=document.getElementById('topo');
 topo.onclick=()=>scrollTo({top:0});
 addEventListener('scroll',()=>topo.hidden=scrollY<600,{passive:true});
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 if(!calmo&&'IntersectionObserver'in window){
 R.classList.add('js');
-const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.05});
-document.querySelectorAll('.rev').forEach(s=>o.observe(s));
+const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:0});
+document.querySelectorAll('.rev').forEach(s=>{s.classList.add('on');});
 const el=document.getElementById('digita'),pt=['Desenvolvedor Front-End','Engenheiro da Computação em formação','HTML, CSS e JavaScript'],en=['Front-End Developer','Computer Engineering graduate candidate','HTML, CSS and JavaScript'];let f=pt;
 let i=0,n=0,d=1;
 (function t(){const next=R.lang.startsWith('en')?en:pt;if(next!==f){f=next;n=0;d=1}n+=d;el.textContent=f[i].slice(0,n);let w=d>0?70:35;
@@ -31,7 +31,7 @@ for(let j=k+1;j<P.length;j++){const q=P[j],h=Math.hypot(p.x-q.x,p.y-q.y);if(h<11
 if(!calmo)frame=requestAnimationFrame(desenhar)}
 const links=[...document.querySelectorAll('nav a')];
 function rolar(){const max=R.scrollHeight-innerHeight;document.getElementById('barra').style.width=(max>0?scrollY/max*100:0)+'%';
-let atual=links[0];links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)atual=a});
+let atual=links[0];links.forEach(a=>{const href=a.getAttribute('href');const s=href?.startsWith('#')?document.getElementById(href.slice(1)):null;if(s&&s.getBoundingClientRect().top<innerHeight*.4)atual=a});
 links.forEach(a=>{a.classList.toggle('ativo',a===atual);if(a===atual)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',rolar,{passive:true});rolar();
 let largura=innerWidth;
