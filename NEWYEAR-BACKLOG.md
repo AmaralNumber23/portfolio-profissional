@@ -1,0 +1,17 @@
+# Ano Novo — backlog prioritário
+Autorização permanente do Gustavo: executar melhorias sem nova aprovação, preservar funcionalidades e vídeo aprovado. Em cada ciclo da automação, ler este backlog e HEAD, resolver itens viáveis, testar, publicar e atualizar status com evidência. Não marcar concluído sem validação. Bloqueios temporários não encerram itens: retomar quando ferramentas disponíveis.
+## Pendências
+- [ ] Verificar publicação e testes V90 e posteriores.
+- [ ] Inspecionar visualmente modo claro e escuro, contagem e virada, com screenshots.
+- [ ] Criar e incorporar imagens originais fotorealistas Full HD/4K, otimizar WebP; não usar referências externas como substituto.
+- [ ] Taças realistas transparentes, contornos legíveis nos dois temas, brinde com contato e reflexos sincronizados.
+- [ ] Cenários independentes claro (marfim/champanhe) e escuro (noite/dourado), preservar vídeo de fogos.
+- [ ] Revisar contraste WCAG de textos, números, legendas e controles; evitar fundos desbotados.
+- [ ] Redesenhar composição cinematográfica, hierarquia, tipografia, espaçamento, cartões e iluminação.
+- [ ] Validar 320,375,390,768,1024,1440,1920,2560px; sem sobreposição ou overflow.
+- [ ] Consolidar CSS sazonal conflitante; preservar demais feriados e conteúdo profissional.
+- [ ] Testar datas Brasília 26–30/12, 31/12, 01/01 e retorno normal 02/01, prévia, modo recrutador, idiomas.
+- [ ] Testar movimento reduzido, vídeo, desempenho, teclado e acessibilidade.
+- [ ] Registrar screenshots, commits, resultados CI e publicação efetiva; não prometer 100% sem evidência.
+## Bloqueios atuais
+Integração binária de novas imagens e inspeção visual avançada indisponíveis nesta sessão. V89/V90 enviados; confirmação visual pendente. Priorizar tarefas viáveis e retomar bloqueadas posteriormente.
