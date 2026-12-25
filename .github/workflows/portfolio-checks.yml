@@ -96,7 +96,13 @@ jobs:
                 const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
                 console.log({width,overflow});
                 assert(overflow<=1,`Horizontal overflow at ${width}: ${overflow}`);
-                await page.screenshot({path:`screenshots/newyear-${width}.png`,fullPage:true,animations:'disabled'});
+                await page.screenshot({path:`screenshots/newyear-light-${width}.png`,fullPage:true,animations:'disabled'});
+                await page.locator('#tema').click();
+                assert.notEqual(await page.locator('html').getAttribute('data-theme'),'light');
+                assert(await page.locator('#ny-countdown').isVisible());
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,`Dark overflow at ${width}`);
+                await page.screenshot({path:`screenshots/newyear-dark-${width}.png`,fullPage:true,animations:'disabled'});
+                assert.deepEqual(errors,[]);
                 await page.close();
               }
             }finally{await browser.close()}
