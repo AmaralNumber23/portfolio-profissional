@@ -1,7 +1,7 @@
 # Ano Novo — backlog prioritário
 Autorização permanente do Gustavo: executar melhorias sem nova aprovação, preservar funcionalidades e vídeo aprovado. Em cada ciclo da automação, ler este backlog e HEAD, resolver itens viáveis, testar, publicar e atualizar status com evidência. Não marcar concluído sem validação. Bloqueios temporários não encerram itens: retomar quando ferramentas disponíveis.
 ## Pendências
-- [ ] Verificar publicação e testes V90 e posteriores.
+- [x] Verificar publicação e testes até o HEAD `7ac2a97` (CI e Pages concluídos; novas versões exigem nova verificação).
 - [ ] Inspecionar visualmente modo claro e escuro, contagem e virada, com screenshots.
 - [ ] Criar e incorporar imagens originais fotorealistas Full HD/4K, otimizar WebP; não usar referências externas como substituto.
 - [ ] Taças realistas transparentes, contornos legíveis nos dois temas, brinde com contato e reflexos sincronizados.
@@ -23,4 +23,4 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 
 ## 25/12/2026 — V104/V105
 - V104 (`c539c6d`): CI e Pages concluídos com sucesso: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835670015 e https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835668676. Smoke test Chromium em oito larguras, duas prévias de Ano Novo no tema claro, movimento reduzido; não equivale a inspeção visual.
-- V105 (`ef4c499`): adicionada captura e verificação de overflow no tema escuro em oito larguras. Resultado ainda pendente. Artes 4K, auditoria Lighthouse e inspeção humana/visual permanecem abertas.
+- V105 (`ef4c499`): adicionada captura e verificação de overflow no tema escuro em oito larguras. CI concluído com sucesso: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863488565. Deploy desse commit cancelado, substituído pelo HEAD documental `7ac2a97`, com CI e Pages bem-sucedidos: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863496793 e https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863495377. Artes 4K, auditoria Lighthouse e inspeção humana/visual permanecem abertas.
