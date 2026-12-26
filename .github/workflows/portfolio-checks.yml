@@ -105,6 +105,21 @@ jobs:
                 assert.deepEqual(errors,[]);
                 await page.close();
               }
+              const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
+              await dates.route('https://**/*',route=>route.abort());
+              for(const [iso,visible,clock] of [
+                ['2026-12-26T03:00:00Z',true,true],
+                ['2027-01-01T02:59:50Z',true,true],
+                ['2027-01-01T03:00:00Z',true,false],
+                ['2027-01-02T03:00:00Z',false,false]
+              ]){
+                await dates.clock.setFixedTime(new Date(iso));
+                await dates.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                await dates.locator('#ny-countdown').waitFor({state:visible?'visible':'hidden'});
+                assert.equal(await dates.locator('#ny-countdown .ny-clock').isVisible(),clock,iso);
+                console.log({iso,visible,clock});
+              }
+              await dates.close();
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
