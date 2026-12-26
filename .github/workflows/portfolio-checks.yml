@@ -119,6 +119,22 @@ jobs:
                 assert.equal(await dates.locator('#ny-countdown .ny-clock').isVisible(),clock,iso);
                 console.log({iso,visible,clock});
               }
+              await dates.clock.setFixedTime(new Date('2026-12-28T15:00:00Z'));
+              await dates.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+              await dates.locator('#ny-countdown').waitFor({state:'visible'});
+              await dates.locator('#modo').click();
+              await dates.locator('#ny-countdown').waitFor({state:'hidden'});
+              assert(await dates.locator('#sobre h1').isVisible());
+              assert(await dates.locator('#projetos').isVisible());
+              await dates.locator('#modo').click();
+              await dates.locator('#ny-countdown').waitFor({state:'visible'});
+              for(const mode of ['avatar','foto']){
+                await dates.locator('#perfil-modo').selectOption(mode);
+                await dates.waitForFunction(mode=>{
+                  const img=document.getElementById('perfil-img');
+                  return img.complete&&img.naturalWidth>0&&img.getAttribute('src').includes(mode==='avatar'?'kling_':'Retrato');
+                },mode);
+              }
               await dates.close();
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
