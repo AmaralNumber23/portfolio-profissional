@@ -40,3 +40,6 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 ## V109
 - HEAD anterior `8b7c347`: CI e Pages concluídos com sucesso; V108 incluída.
 - `bfd2e66`: região de contagem nomeada para tecnologia assistiva, indicação bilíngue do fuso de Brasília e proteção contra disparo de finale em prévia. Sintaxe JS validada; cache atualizado. CI e Pages do novo HEAD ainda não confirmados. Pendências visuais permanecem abertas.
+
+## V110 — correção de ativação automática (26/12)
+- Calendário principal anuncia contagem de 26 a 30/12; relógio continua visível mesmo com enfeites desligados, enquanto vídeos/partículas/animações são interrompidos. Modo recrutador continua suprimindo a celebração. Cache de scripts atualizado. Testes de regressão adicionados para 26/12 às 07:02 no horário de Brasília, 25/12, 30/12 e preferência persistida. Validar CI e Pages do novo commit antes de encerrar a correção.

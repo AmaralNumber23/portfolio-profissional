@@ -16,6 +16,7 @@ if(ANIVERSARIO&&m===ANIVERSARIO[0]&&d===ANIVERSARIO[1])return['Hoje é aniversá
 if(n===501)return['Dia do Trabalho','⚙️🛠️'];
 if(n===907)return['Independência do Brasil','🇧🇷✨'];
 if(n>=1224&&n<=1225)return['Feliz Natal!','❄️🎄🎁⭐'];
+if(n>=1226&&n<=1230)return['Contagem regressiva para o Ano Novo',''];
 if(n===1231||n===101)return['Feliz Ano Novo!','🎆✨🥂🎇'];
 if(entre(mais(P,-50),mais(P,-47)))return['É Carnaval!','🎭🎊🎉'];
 if(n===(P.getMonth()+1)*100+P.getDate())return['Feliz Páscoa!','🐰🥚🌷'];
@@ -42,7 +43,7 @@ const prox=[...datasDoAno(hoje.getFullYear()),...datasDoAno(hoje.getFullYear()+1
 $('proxima').textContent='Próxima data: '+prox.t+(faltam===1?', amanhã':', em '+faltam+' dias');
 efeitos(texto);calendario()}
 let quadro;
-function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!';document.documentElement.dataset.seasonKey=natal?'natal':novo?'novo':texto==='É Carnaval!'?'carnaval':texto==='Feliz Páscoa!'?'pascoa':texto==='Temporada de festa junina'?'junina':texto==='Halloween'?'halloween':'';document.getElementById('faixa').hidden=texto==='Portfólio profissional';cancelAnimationFrame(quadro);
+function efeitos(texto){const natal=texto==='Feliz Natal!',novo=texto==='Feliz Ano Novo!'||texto==='Contagem regressiva para o Ano Novo';document.documentElement.dataset.seasonKey=natal?'natal':novo?'novo':texto==='É Carnaval!'?'carnaval':texto==='Feliz Páscoa!'?'pascoa':texto==='Temporada de festa junina'?'junina':texto==='Halloween'?'halloween':'';document.getElementById('faixa').hidden=texto==='Portfólio profissional';cancelAnimationFrame(quadro);
 $('luzes').innerHTML=natal?'<i></i>'.repeat(44):'';$('luzes').className=natal?'luzes':'';
 if(!natal||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.createElement('canvas'),g=c.getContext('2d');if(!g)return;$('enfeites').replaceChildren(c);

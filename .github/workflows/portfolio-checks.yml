@@ -38,7 +38,10 @@ jobs:
           const {tema,pascoa,mais,datasDoAno} = test();
           for(const year of [2026,2027,2028,2030]){
             assert.equal(tema(new Date(year,11,24))[0],'Feliz Natal!');
-            assert.equal(tema(new Date(year,11,26))[0],'Portfólio profissional');
+            for(let day=26;day<=30;day++) assert.equal(tema(new Date(year,11,day))[0],'Contagem regressiva para o Ano Novo');
+            assert.equal(tema(new Date(year,11,25))[0],'Feliz Natal!');
+            assert.equal(tema(new Date(year,11,31))[0],'Feliz Ano Novo!');
+            assert.equal(tema(new Date(year,0,2))[0],'Portfólio profissional');
             assert.equal(tema(new Date(year,0,1))[0],'Feliz Ano Novo!');
             assert.equal(tema(pascoa(year))[0],'Feliz Páscoa!');
             assert.equal(tema(mais(pascoa(year),-47))[0],'É Carnaval!');
@@ -108,7 +111,10 @@ jobs:
               const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
               await dates.route('https://**/*',route=>route.abort());
               for(const [iso,visible,clock] of [
+                ['2026-12-26T02:59:59Z',false,false],
                 ['2026-12-26T03:00:00Z',true,true],
+                ['2026-12-26T10:02:00Z',true,true],
+                ['2026-12-30T23:00:00Z',true,true],
                 ['2027-01-01T02:59:50Z',true,true],
                 ['2027-01-01T03:00:00Z',true,false],
                 ['2027-01-02T03:00:00Z',false,false]
@@ -135,6 +141,21 @@ jobs:
                   return img.complete&&img.naturalWidth>0&&img.getAttribute('src').includes(mode==='avatar'?'kling_':'Retrato');
                 },mode);
               }
+              await dates.clock.setFixedTime(new Date('2026-12-26T10:02:00Z'));
+              await dates.evaluate(()=>{localStorage.setItem('enfeites','0');localStorage.setItem('modo','0')});
+              await dates.reload({waitUntil:'domcontentloaded'});
+              await dates.locator('#ny-countdown .ny-clock').waitFor({state:'visible'});
+              assert.equal(await dates.locator('#previa').inputValue(),'');
+              assert.equal(await dates.locator('#faixa').textContent(),'Contagem regressiva para o Ano Novo');
+              assert.equal(await dates.locator('#ny-countdown .ny-year').textContent(),'2027');
+              assert.deepEqual(await dates.locator('#ny-countdown .ny-clock strong').allTextContents(),['05','16','58','00']);
+              assert.equal(await dates.locator('#enfeites').evaluate(el=>el.hidden),true);
+              assert.equal(await dates.locator('#newyear-sky').isVisible(),false);
+              assert.equal(await dates.locator('#ny-film').isVisible(),false);
+              await dates.locator('#modo').click();
+              await dates.locator('#ny-countdown').waitFor({state:'hidden'});
+              await dates.locator('#modo').click();
+              await dates.locator('#ny-countdown .ny-clock').waitFor({state:'visible'});
               await dates.close();
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
