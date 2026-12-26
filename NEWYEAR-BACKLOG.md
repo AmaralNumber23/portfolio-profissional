@@ -24,3 +24,7 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 ## 25/12/2026 — V104/V105
 - V104 (`c539c6d`): CI e Pages concluídos com sucesso: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835670015 e https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51835668676. Smoke test Chromium em oito larguras, duas prévias de Ano Novo no tema claro, movimento reduzido; não equivale a inspeção visual.
 - V105 (`ef4c499`): adicionada captura e verificação de overflow no tema escuro em oito larguras. CI concluído com sucesso: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863488565. Deploy desse commit cancelado, substituído pelo HEAD documental `7ac2a97`, com CI e Pages bem-sucedidos: https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863496793 e https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51863495377. Artes 4K, auditoria Lighthouse e inspeção humana/visual permanecem abertas.
+
+## 26/12 — V106
+- HEAD anterior `8c373da`: CI e Pages aprovados, incluindo testes adicionados para virada de Brasília, modo recrutador e foto/avatar.
+- `356c680`: superfícies opacas para título, legenda e relógio claro; contraste calculado dos pares CSS: 10,93:1, 10,33:1 e 11,97:1. Não equivale a auditoria do navegador. Ano com cor sólida para evitar trechos dourados de baixo contraste. Vídeo preservado. CI, deploy e inspeção visual da V106 pendentes.
