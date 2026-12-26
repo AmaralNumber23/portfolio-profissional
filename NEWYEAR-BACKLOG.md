@@ -36,3 +36,7 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 ## V108
 - HEAD `033dc90`: [CI aprovado](https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51908548113) e [Pages publicado](https://github.com/AmaralNumber23/portfolio-profissional/actions/runs/51908546248). V107 passou CI e foi incluída nesse deploy.
 - `6a2ff38`: superfícies opacas de leitura para ano e kicker claro, título e relógio escuro, paletas independentes de iluminação das taças; vídeo preservado. CI/Pages e inspeção visual da alteração ainda pendentes. Sem encerramento de critérios visuais.
+
+## V109
+- HEAD anterior `8b7c347`: CI e Pages concluídos com sucesso; V108 incluída.
+- `bfd2e66`: região de contagem nomeada para tecnologia assistiva, indicação bilíngue do fuso de Brasília e proteção contra disparo de finale em prévia. Sintaxe JS validada; cache atualizado. CI e Pages do novo HEAD ainda não confirmados. Pendências visuais permanecem abertas.
