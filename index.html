@@ -194,6 +194,145 @@ html:not([data-theme="light"]).ny-active #ny-countdown .ny-clock small{color:#f4
 html:not([data-theme="light"]).ny-active #ny-countdown .ny-ribbon-text{background:#141a28;color:#ffe4a6;padding:5px 9px;border-radius:6px}
 html:not([data-theme="light"]).ny-active #ny-countdown .ny-toast{background:radial-gradient(ellipse at 50% 65%,#785222 0,#35291e 38%,transparent 74%)}
 @media(forced-colors:active){html.ny-active #ny-countdown .ny-year{background:Canvas!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}}
+</style><style id="newyear-layout-v111">
+/* V111: keep the portfolio introduction accessible while the seasonal panel is active. */
+html.ny-active #ny-countdown {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  align-items:center;
+  gap:12px;
+  padding:clamp(18px,3vw,36px) clamp(10px,3vw,36px);
+  margin:20px auto;
+  max-width:1120px;
+  text-align:center;
+}
+html.ny-active #ny-countdown .ny-kicker {margin:0; letter-spacing:.14em}
+html.ny-active #ny-countdown .ny-year {
+  font-size:clamp(68px,13vw,138px)!important;
+  line-height:1.02;
+  margin:0;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+html.ny-active #ny-countdown .ny-heading {
+  margin:0;
+  padding:8px 12px;
+  font-size:clamp(18px,2.25vw,29px);
+  line-height:1.3;
+}
+html.ny-active #ny-countdown .ny-clock {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(4px,1vw,12px);
+  width:100%;
+  max-width:560px;
+  margin:2px 0;
+}
+html.ny-active #ny-countdown .ny-clock>div {
+  padding:12px 2px;
+  border-radius:12px;
+  min-width:0;
+}
+html.ny-active #ny-countdown .ny-clock strong {
+  font-size:clamp(25px,6.5vw,50px)!important;
+  letter-spacing:-.035em;
+  line-height:1.12;
+  text-shadow:none;
+}
+html.ny-active #ny-countdown .ny-clock small {
+  font-size:clamp(10px,1.45vw,12px);
+  letter-spacing:.025em;
+  line-height:1.3;
+}
+html.ny-active #ny-countdown .ny-toast {
+  width:min(100%,270px);
+  padding:0;
+  margin:0;
+  filter:none;
+  border-radius:24px;
+}
+html.ny-active #ny-countdown .ny-toast svg {display:block;width:100%;height:auto}
+html.ny-active #ny-countdown .ny-message {
+  margin:0;
+  padding:10px 12px;
+  font-size:clamp(.875rem,1.5vw,1rem);
+  line-height:1.55;
+}
+html.ny-active #ny-countdown .ny-ribbon {
+  margin:0;
+  letter-spacing:.085em;
+  gap:8px;
+  font-size:clamp(10px,1.2vw,12px);
+}
+html.ny-active #ny-countdown .ny-ribbon-text {line-height:1.45}
+html.ny-active #ny-countdown.ny-celebration .ny-toast {margin:0}
+html[data-theme="light"].ny-active #ny-countdown {
+  background:linear-gradient(122deg,#fffaf0 8%,#f8eed9 54%,#eee0c3)!important;
+  border-color:#a98146;
+}
+html[data-theme="light"].ny-active #ny-countdown .ny-toast {
+  background:radial-gradient(ellipse at 48% 44%,#fffefa 0%,#fff6e4 37%,#c9ac78 100%);
+  box-shadow:inset 0 0 0 1px #a9814655,0 12px 32px #60411919;
+}
+html[data-theme="light"].ny-active #ny-countdown .ny-glass path[fill="none"] {stroke:#7a5c34;stroke-width:1.2}
+html[data-theme="light"].ny-active #ny-countdown .ny-year {border-radius:12px}
+html[data-theme="light"].ny-active #ny-countdown .ny-message {background:#fff9ec;color:#392510!important}
+html[data-theme="light"].ny-active #ny-countdown .ny-ribbon {color:#51340e}
+html:not([data-theme="light"]).ny-active #ny-countdown {
+  background:radial-gradient(ellipse at 86% 35%,#46321c 0%,#172031 45%,#090e19 100%);
+}
+html:not([data-theme="light"]).ny-active #ny-countdown .ny-year {
+  color:#ffe5a6;
+  -webkit-text-fill-color:#ffe5a6;
+  background:#141a28;
+  border-radius:12px;
+  padding:0 .1em;
+  text-shadow:none;
+  filter:none;
+}
+html:not([data-theme="light"]).ny-active #ny-countdown .ny-toast {
+  background:radial-gradient(ellipse at 50% 45%,#785222 0%,#362b22 36%,#101623 88%);
+  box-shadow:inset 0 0 0 1px #e2c38b44,0 12px 32px #0005;
+}
+html:not([data-theme="light"]).ny-active #ny-countdown .ny-message {background:#141a28;color:#fff3da}
+html:not([data-theme="light"]).ny-active #ny-countdown .ny-ribbon {color:#ffe4a6}
+@media(min-width:900px) {
+  html.ny-active #ny-countdown {
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+    grid-template-rows:repeat(5,auto) auto;
+    column-gap:clamp(22px,4vw,54px);
+    row-gap:9px;
+    align-items:center;
+  }
+  html.ny-active #ny-countdown :is(.ny-kicker,.ny-year,.ny-heading,.ny-clock,.ny-message) {grid-column:1}
+  html.ny-active #ny-countdown .ny-kicker {grid-row:1}
+  html.ny-active #ny-countdown .ny-year {grid-row:2}
+  html.ny-active #ny-countdown .ny-heading {grid-row:3}
+  html.ny-active #ny-countdown .ny-clock {grid-row:4}
+  html.ny-active #ny-countdown .ny-message {grid-row:5}
+  html.ny-active #ny-countdown .ny-toast {
+    grid-column:2;
+    grid-row:1/6;
+    width:100%;
+    max-width:380px;
+    padding:28px 0;
+  }
+  html.ny-active #ny-countdown .ny-ribbon {grid-column:1/-1;grid-row:6;margin-top:4px}
+}
+@media(max-width:480px) {
+  html.ny-active #ny-countdown {gap:9px}
+  html.ny-active #ny-countdown .ny-year {font-size:clamp(62px,18vw,86px)!important}
+  html.ny-active #ny-countdown .ny-clock>div {padding:11px 1px}
+  html.ny-active #ny-countdown .ny-clock strong {font-size:clamp(23px,7vw,32px)!important}
+  html.ny-active #ny-countdown .ny-toast {width:min(100%,200px)}
+  html.ny-active #ny-countdown .ny-ribbon {gap:5px}
+}
+@media(forced-colors:active) {
+  html.ny-active #ny-countdown .ny-year {
+    color:CanvasText!important;
+    -webkit-text-fill-color:CanvasText!important;
+    background:Canvas!important;
+  }
+}
 </style></head>
 <body><a class="skip-content" href="#sobre">Ir para o conteúdo</a>
 <div id="barra" aria-hidden="true"></div>

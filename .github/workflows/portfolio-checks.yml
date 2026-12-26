@@ -56,6 +56,36 @@ jobs:
           node <<'JS'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
+          // Contrast checks use opaque, computed surface colors, not guesses from source CSS.
+          function luminance(color){
+            const channels=color.match(/[\d.]+/g)?.slice(0,3).map(Number);
+            assert(channels?.length===3,'Expected an RGB color: '+color);
+            return channels.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+          }
+          async function checkNewYearPanel(page,width,theme){
+            const data=await page.locator('#ny-countdown').evaluate(panel=>{
+              const bounds=e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,height:b.height}};
+              const clock=panel.querySelector('.ny-clock');
+              const visible=e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
+              const nodes=[...panel.querySelectorAll('.ny-kicker,.ny-year,.ny-heading,.ny-clock strong,.ny-clock small,.ny-message,.ny-ribbon-text')];
+              return {panel:bounds(panel),columns:getComputedStyle(clock).gridTemplateColumns.split(' ').length,
+                children:[...panel.children].filter(e=>!e.matches('.ny-cinema,.ny-sparks')&&visible(e)).map(e=>({name:e.className,...bounds(e)})),
+                labels:[...clock.querySelectorAll('strong,small')].map(e=>({label:e.textContent,box:bounds(e),parent:bounds(e.parentElement),scroll:e.scrollWidth,client:e.clientWidth})),
+                pairs:nodes.map(e=>{const bg=getComputedStyle(e.matches('strong,small')?e.parentElement:e).backgroundColor;const s=getComputedStyle(e);return {name:e.className||e.tagName,fg:s.webkitTextFillColor||s.color,bg}})};
+            });
+            assert.equal(data.columns,4,`${theme} ${width}: four readable time units`);
+            for(const n of data.children)assert(n.left>=data.panel.left-1&&n.right<=data.panel.right+1&&n.top>=data.panel.top-1&&n.bottom<=data.panel.bottom+1,`${theme} ${width}: clipped ${n.name}`);
+            for(const n of data.labels)assert(n.box.left>=n.parent.left-1&&n.box.right<=n.parent.right+1&&n.scroll<=n.client+1,`${theme} ${width}: time unit clipped ${n.label}`);
+            let minimum=Infinity;
+            for(const pair of data.pairs){
+              assert(pair.bg.startsWith('rgb('),`${theme} ${width}: non-opaque surface ${pair.name} ${pair.bg}`);
+              const a=luminance(pair.fg),b=luminance(pair.bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+              minimum=Math.min(minimum,ratio);
+              assert(ratio>=4.5,`${theme} ${width}: contrast ${pair.name} ${ratio.toFixed(2)}`);
+            }
+            console.log({theme,width,panelHeight:Math.round(data.panel.height),minimumContrast:minimum.toFixed(2)});
+            await page.locator('#ny-countdown').screenshot({path:`screenshots/panel-${theme}-${width}.png`,animations:'disabled'});
+          }
           (async()=>{
             require('node:fs').mkdirSync('screenshots',{recursive:true});
             const browser=await chromium.launch({headless:true});
@@ -99,11 +129,13 @@ jobs:
                 const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
                 console.log({width,overflow});
                 assert(overflow<=1,`Horizontal overflow at ${width}: ${overflow}`);
+                await checkNewYearPanel(page,width,"light");
                 await page.screenshot({path:`screenshots/newyear-light-${width}.png`,fullPage:true,animations:'disabled'});
                 await page.locator('#tema').click();
                 assert.notEqual(await page.locator('html').getAttribute('data-theme'),'light');
                 assert(await page.locator('#ny-countdown').isVisible());
                 assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,`Dark overflow at ${width}`);
+                await checkNewYearPanel(page,width,"dark");
                 await page.screenshot({path:`screenshots/newyear-dark-${width}.png`,fullPage:true,animations:'disabled'});
                 assert.deepEqual(errors,[]);
                 await page.close();
