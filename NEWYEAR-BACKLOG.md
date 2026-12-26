@@ -28,3 +28,7 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 ## 26/12 — V106
 - HEAD anterior `8c373da`: CI e Pages aprovados, incluindo testes adicionados para virada de Brasília, modo recrutador e foto/avatar.
 - `356c680`: superfícies opacas para título, legenda e relógio claro; contraste calculado dos pares CSS: 10,93:1, 10,33:1 e 11,97:1. Não equivale a auditoria do navegador. Ano com cor sólida para evitar trechos dourados de baixo contraste. Vídeo preservado. CI, deploy e inspeção visual da V106 pendentes.
+
+## V107
+- CI e Pages do HEAD anterior `1ea145b` confirmados com sucesso. `356c680` passou CI; deploy substituído pelo HEAD seguinte.
+- `8b90573`: restaura transparência gradual das taças vetoriais no tema claro, define bordas e base, evita recorte do brilho SVG. Não é arte fotorealista; inspeção visual e CI/Pages do novo HEAD ainda pendentes.
