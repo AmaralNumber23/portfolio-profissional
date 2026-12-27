@@ -140,6 +140,56 @@ jobs:
                 assert.deepEqual(errors,[]);
                 await page.close();
               }
+              // Verify actual motion preference changes and the approved video routing.
+              for(const width of [390,1440]){
+                const motion=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference',timezoneId:'America/Sao_Paulo'});
+                const errors=[];
+                motion.on('pageerror',e=>errors.push(e.message));
+                await motion.route('https://**/*',route=>route.abort());
+                await motion.addInitScript(()=>{localStorage.setItem('enfeites','1');localStorage.setItem('modo','0');localStorage.setItem('tema','light')});
+                await motion.clock.setFixedTime(new Date('2026-12-27T15:00:00Z'));
+                await motion.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                await motion.locator('#ny-countdown .ny-clock').waitFor({state:'visible'});
+                for(const theme of ['light','dark']){
+                  if(theme==='dark')await motion.locator('#tema').click();
+                  assert.equal(await motion.locator('html').getAttribute('data-theme'),theme);
+                  await motion.locator('#ny-countdown .ny-cinema').waitFor({state:'visible'});
+                  assert.equal(await motion.locator('#ny-countdown .ny-cinema video').getAttribute('src'),'./assets/Fogos%20editado.mp4');
+                  assert(await motion.locator('#newyear-sky').isVisible());
+                  assert.equal(await motion.locator('#ny-countdown .ny-toast > .ny-sparks').count(),1);
+                  assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'ny-contact');
+                  assert.equal(await motion.locator('.ny-sparks i').first().evaluate(e=>getComputedStyle(e).animationName),'ny-toast-spark-v112');
+                  // Pause at contact for evidence rather than disabling animations.
+                  await motion.locator('.ny-toast').evaluate(e=>{for(const a of e.getAnimations({subtree:true})){a.pause();a.currentTime=1800}});
+                  await motion.locator('#ny-countdown').screenshot({path:`screenshots/motion-toast-${theme}-${width}.png`});
+                  await motion.locator('.ny-toast').evaluate(e=>{for(const a of e.getAnimations({subtree:true}))a.play()});
+                }
+                await motion.locator('#previa').selectOption('11,31');
+                await motion.locator('#ny-film').waitFor({state:'visible'});
+                assert.equal(await motion.locator('#ny-film video').getAttribute('src'),'./assets/Fogos%20editado.mp4');
+                assert.equal(await motion.locator('#ny-countdown .ny-cinema').isVisible(),false);
+                await motion.emulateMedia({reducedMotion:'reduce'});
+                await motion.locator('#newyear-sky').waitFor({state:'hidden'});
+                await motion.locator('#ny-film').waitFor({state:'hidden'});
+                assert.equal(await motion.locator('.ny-sparks').isVisible(),false);
+                assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'none');
+                assert(await motion.locator('#ny-countdown .ny-clock').isVisible());
+                // CSS hides immediately; wait for the media-query event to pause playback.
+                await motion.waitForFunction(()=>document.documentElement.classList.contains('ny-static')&&document.querySelector('#ny-film video').paused,null,{timeout:5000});
+                await motion.emulateMedia({reducedMotion:'no-preference'});
+                await motion.locator('#ny-film').waitFor({state:'visible'});
+                await motion.locator('#alternar').click();
+                await motion.locator('#ny-film').waitFor({state:'hidden'});
+                assert.equal(await motion.locator('#alternar').getAttribute('aria-pressed'),'false');
+                assert.equal(await motion.locator('.ny-sparks').isVisible(),false);
+                assert(await motion.locator('#ny-countdown .ny-clock').isVisible());
+                await motion.locator('#alternar').click();
+                await motion.locator('#ny-film').waitFor({state:'visible'});
+                assert.equal(await motion.locator('#alternar').getAttribute('aria-pressed'),'true');
+                assert.deepEqual(errors,[]);
+                console.log({width,motion:'verified',reducedMotion:'verified',decorations:'verified',videoRouting:'verified'});
+                await motion.close();
+              }
               const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
               await dates.route('https://**/*',route=>route.abort());
               for(const [iso,visible,clock] of [
@@ -183,6 +233,7 @@ jobs:
               assert.deepEqual(await dates.locator('#ny-countdown .ny-clock strong').allTextContents(),['05','16','58','00']);
               assert.equal(await dates.locator('#enfeites').evaluate(el=>el.hidden),true);
               assert.equal(await dates.locator('#newyear-sky').isVisible(),false);
+              assert.equal(await dates.locator('#ny-countdown .ny-sparks').isVisible(),false);
               assert.equal(await dates.locator('#ny-film').isVisible(),false);
               await dates.locator('#modo').click();
               await dates.locator('#ny-countdown').waitFor({state:'hidden'});
