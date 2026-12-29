@@ -468,10 +468,10 @@ html.ny-active #ny-countdown .ny-hand-impact {animation:ny-hand-flash-v113 4s li
 }
 html[data-theme="light"].ny-active #ny-countdown .ny-hand-unit {filter:drop-shadow(0 2px 2px #6b4a2255)}
 html.ny-static #ny-countdown .ny-hand-unit {transform:rotate(4deg)}
-html.ny-static #ny-countdown .ny-hand-impact {opacity:0}
+html.ny-static #ny-countdown .ny-hand-impact {display:none!important;animation:none!important;transition:none!important;opacity:0!important}
 @media(prefers-reduced-motion:reduce){
  html.ny-active #ny-countdown .ny-hand-unit{animation:none!important;transform:rotate(4deg)}
- html.ny-active #ny-countdown .ny-hand-impact{animation:none!important;opacity:0}
+ html.ny-active #ny-countdown .ny-hand-impact{display:none!important;animation:none!important;transition:none!important;opacity:0!important}
 }
 </style><script src="./assets/js/newyear.js?v=113"></script></body>
 

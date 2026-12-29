@@ -61,3 +61,5 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 ## V113 — brinde segurado por mãos (29/12/2026)
 - Ilustração editorial original: duas mãos seguram as hastes, movimentos espelhados, contato calculado entre os aros e brilho sincronizado, mantendo o vídeo já aprovado.
 - Sem bibliotecas ou arquivos externos adicionais; modo recrutador e movimento reduzido preservados. Sintaxe JavaScript aprovada e pose de contato inspecionada por renderização vetorial local. Testes Playwright completos e publicação dependem do CI.
+
+- Primeiro CI 52625248061: oito larguras e ambos os temas aprovados; o primeiro teste de brinde confirmou alinhamento e sincronização. Falha detectada na supressão imediata do brilho ao reduzir movimento. Correção: ocultação e cancelamento explícitos da animação/transition; nova validação necessária.

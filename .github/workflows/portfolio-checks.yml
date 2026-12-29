@@ -181,6 +181,8 @@ jobs:
                 await motion.locator('#ny-film').waitFor({state:'hidden'});
                 assert.equal(await motion.locator('.ny-sparks').isVisible(),false);
                 assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'none');
+                assert.equal(await motion.locator('.ny-hand-impact').evaluate(e=>getComputedStyle(e).display),'none');
+                assert.equal(await motion.locator('.ny-hand-impact').evaluate(e=>getComputedStyle(e).animationName),'none');
                 assert.equal(await motion.locator('.ny-hand-impact').evaluate(e=>getComputedStyle(e).opacity),'0');
                 assert(await motion.locator('#ny-countdown .ny-clock').isVisible());
                 // CSS hides immediately; wait for the media-query event to pause playback.
