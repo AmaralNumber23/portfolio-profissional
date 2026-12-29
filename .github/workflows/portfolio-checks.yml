@@ -157,10 +157,18 @@ jobs:
                   assert.equal(await motion.locator('#ny-countdown .ny-cinema video').getAttribute('src'),'./assets/Fogos%20editado.mp4');
                   assert(await motion.locator('#newyear-sky').isVisible());
                   assert.equal(await motion.locator('#ny-countdown .ny-toast > .ny-sparks').count(),1);
-                  assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'ny-contact');
+                  assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'ny-hand-toast-v113');
                   assert.equal(await motion.locator('.ny-sparks i').first().evaluate(e=>getComputedStyle(e).animationName),'ny-toast-spark-v112');
                   // Pause at contact for evidence rather than disabling animations.
                   await motion.locator('.ny-toast').evaluate(e=>{for(const a of e.getAnimations({subtree:true})){a.pause();a.currentTime=1800}});
+                  const contact = await motion.locator('.ny-toast-art').evaluate(svg=>{
+                    const left=svg.querySelector('.ny-hand-left'),right=svg.querySelector('.ny-hand-right');
+                    const a=new DOMPoint(18,0).matrixTransform(left.getScreenCTM());
+                    const b=new DOMPoint(18,0).matrixTransform(right.getScreenCTM());
+                    return {gap:(b.x-a.x)/(svg.getBoundingClientRect().width/240),dy:Math.abs(b.y-a.y),flash:+getComputedStyle(svg.querySelector('.ny-hand-impact')).opacity,grips:svg.querySelectorAll('.ny-grip-front').length};
+                  });
+                  assert(Math.abs(contact.gap)<1,`Toast rim alignment: ${JSON.stringify(contact)}`);
+                  assert(contact.dy<1&&contact.flash>.7&&contact.grips===2,`Toast sync: ${JSON.stringify(contact)}`);
                   await motion.locator('#ny-countdown').screenshot({path:`screenshots/motion-toast-${theme}-${width}.png`});
                   await motion.locator('.ny-toast').evaluate(e=>{for(const a of e.getAnimations({subtree:true}))a.play()});
                 }
@@ -173,6 +181,7 @@ jobs:
                 await motion.locator('#ny-film').waitFor({state:'hidden'});
                 assert.equal(await motion.locator('.ny-sparks').isVisible(),false);
                 assert.equal(await motion.locator('.ny-glass-0').evaluate(e=>getComputedStyle(e).animationName),'none');
+                assert.equal(await motion.locator('.ny-hand-impact').evaluate(e=>getComputedStyle(e).opacity),'0');
                 assert(await motion.locator('#ny-countdown .ny-clock').isVisible());
                 // CSS hides immediately; wait for the media-query event to pause playback.
                 await motion.waitForFunction(()=>document.documentElement.classList.contains('ny-static')&&document.querySelector('#ny-film video').paused,null,{timeout:5000});

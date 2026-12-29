@@ -446,6 +446,33 @@ html.ny-active #ny-countdown .ny-toast>.ny-sparks i{top:12%;opacity:0;animation:
 }
 html.ny-static #ny-countdown .ny-sparks{display:none!important}
 @media(prefers-reduced-motion:reduce){#ny-countdown .ny-sparks{display:none!important}}
-</style><style id="newyear-v110-static">html.ny-static #newyear-sky{display:none!important}html.ny-static #ny-countdown *,html.ny-static #ny-countdown *::before,html.ny-static #ny-countdown *::after{animation:none!important;transition:none!important}html.recrutador #ny-countdown,html.recrutador #ny-film,html.recrutador #newyear-sky{display:none!important}</style><script src="./assets/js/newyear.js?v=112"></script></body>
+</style><style id="newyear-v110-static">html.ny-static #newyear-sky{display:none!important}html.ny-static #ny-countdown *,html.ny-static #ny-countdown *::before,html.ny-static #ny-countdown *::after{animation:none!important;transition:none!important}html.recrutador #ny-countdown,html.recrutador #ny-film,html.recrutador #newyear-sky{display:none!important}</style><style id="newyear-v113-hands">
+html.ny-active #ny-countdown .ny-toast-art {overflow:hidden;isolation:isolate}
+html.ny-active #ny-countdown .ny-hand-unit {
+  transform-box:view-box;transform-origin:0px 85px;
+  animation:ny-hand-toast-v113 4s cubic-bezier(.42,0,.22,1) infinite;
+  rotate:none;translate:none;
+  filter:drop-shadow(0 2px 2px #100a1350);
+}
+@keyframes ny-hand-toast-v113 {
+  0%,12%,100%{transform:translateX(0px) rotate(-5deg)}
+  34%{transform:translateX(1px) rotate(6deg)}
+  44%,49%{transform:translateX(3.71px) rotate(12deg)}
+  55%{transform:translateX(2px) rotate(8deg)}
+  61%{transform:translateX(2.65px) rotate(10deg)}
+  83%{transform:translateX(0px) rotate(-5deg)}
+}
+html.ny-active #ny-countdown .ny-hand-impact {animation:ny-hand-flash-v113 4s linear infinite;opacity:0}
+@keyframes ny-hand-flash-v113 {
+  0%,42%,55%,100%{opacity:0}44%{opacity:1}48%{opacity:.7}52%{opacity:.22}
+}
+html[data-theme="light"].ny-active #ny-countdown .ny-hand-unit {filter:drop-shadow(0 2px 2px #6b4a2255)}
+html.ny-static #ny-countdown .ny-hand-unit {transform:rotate(4deg)}
+html.ny-static #ny-countdown .ny-hand-impact {opacity:0}
+@media(prefers-reduced-motion:reduce){
+ html.ny-active #ny-countdown .ny-hand-unit{animation:none!important;transform:rotate(4deg)}
+ html.ny-active #ny-countdown .ny-hand-impact{animation:none!important;opacity:0}
+}
+</style><script src="./assets/js/newyear.js?v=113"></script></body>
 
 </html>

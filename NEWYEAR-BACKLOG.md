@@ -56,3 +56,8 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 - Validação inicial em ramificação de teste (run 52181043065): layout/contraste nas oito larguras aprovados; verificação síncrona de pausa do vídeo falhou imediatamente após a mudança de mídia. Ajustado teste para aguardar a aplicação do estado estático e a pausa efetiva por até 5 s (sem relaxar o requisito). Não publicado o candidato reprovado.
 
 - Segunda validação em ramificação (run 52181246891): a pausa efetiva passou, mas o script de preparação do teste tentava acessar localStorage dentro dos iframes isolados dos previews. Restrita a preparação ao documento principal; mantida a asserção de ausência de erros, sem suprimir erros da aplicação. O candidato reprovado não foi publicado.
+
+
+## V113 — brinde segurado por mãos (29/12/2026)
+- Ilustração editorial original: duas mãos seguram as hastes, movimentos espelhados, contato calculado entre os aros e brilho sincronizado, mantendo o vídeo já aprovado.
+- Sem bibliotecas ou arquivos externos adicionais; modo recrutador e movimento reduzido preservados. Sintaxe JavaScript aprovada e pose de contato inspecionada por renderização vetorial local. Testes Playwright completos e publicação dependem do CI.
