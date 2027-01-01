@@ -201,6 +201,30 @@ jobs:
                 console.log({width,motion:'verified',reducedMotion:'verified',decorations:'verified',videoRouting:'verified'});
                 await motion.close();
               }
+              // Exercise previews with deterministic HTML, without relying on external uptime.
+              const previews=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+              await previews.route('https://**/*',route=>{
+                if(route.request().resourceType()==='document') return route.fulfill({contentType:'text/html',body:'<script>document.documentElement.dataset.executed="yes";try{parent.document.body;document.documentElement.dataset.isolated="no"}catch(e){document.documentElement.dataset.isolated="yes"}</script><h1>Preview fixture</h1>'});
+                return route.abort();
+              });
+              await previews.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+              const frames=previews.locator('#projetos iframe');
+              assert.equal(await frames.count(),3);
+              for(let i=0;i<3;i++){
+                const frame=frames.nth(i);
+                await frame.scrollIntoViewIfNeeded();
+                assert.equal(await frame.getAttribute('sandbox'),'allow-scripts');
+                assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
+                const root=frame.contentFrame().locator('html');
+                await root.locator('h1').waitFor();
+                assert.equal(await root.getAttribute('data-executed'),'yes');
+                assert.equal(await root.getAttribute('data-isolated'),'yes');
+                const link=frame.locator('..').locator('a.preview-overlay');
+                assert.equal(await link.getAttribute('href'),await frame.getAttribute('src'));
+                assert.equal(await link.getAttribute('target'),'_blank');
+                assert((await link.getAttribute('rel')).split(/\s+/).includes('noopener'));
+              }
+              await previews.close();
               const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
               await dates.route('https://**/*',route=>route.abort());
               for(const [iso,visible,clock] of [
