@@ -63,3 +63,7 @@ Integração binária de novas imagens e inspeção visual avançada indisponív
 - Sem bibliotecas ou arquivos externos adicionais; modo recrutador e movimento reduzido preservados. Sintaxe JavaScript aprovada e pose de contato inspecionada por renderização vetorial local. Testes Playwright completos e publicação dependem do CI.
 
 - Primeiro CI 52625248061: oito larguras e ambos os temas aprovados; o primeiro teste de brinde confirmou alinhamento e sincronização. Falha detectada na supressão imediata do brilho ao reduzir movimento. Correção: ocultação e cancelamento explícitos da animação/transition; nova validação necessária.
+
+## 2027-01-01 — correção mobile dos projetos
+- V121: miniaturas desktop proporcionais, chamada de demonstração fora do iframe, ações compactas e menu mobile recolhível com teclado. Mantido sandbox allow-scripts sem allow-same-origin e filtros, currículo e temas existentes.
+- Testes de regressão adicionados para oito larguras e dois temas, navegação e geometria dos cards; captura adicional dos demos reais quando disponíveis. Resultados do CI e publicação devem ser verificados pelo SHA correspondente; inspeção visual não concluída neste registro.

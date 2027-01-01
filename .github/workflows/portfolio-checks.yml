@@ -56,6 +56,11 @@ jobs:
           node <<'JS'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
+          async function headerAction(page,id){
+            const button=page.locator(id);
+            if(!await button.isVisible())await page.locator('#mobile-menu').click();
+            await button.click();
+          }
           // Contrast checks use opaque, computed surface colors, not guesses from source CSS.
           function luminance(color){
             const channels=color.match(/[\d.]+/g)?.slice(0,3).map(Number);
@@ -98,19 +103,19 @@ jobs:
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
                 await page.locator('#sobre h1').waitFor();
-                await page.locator('#quick-nav').click();
+                await headerAction(page,'#quick-nav');
                 assert(await page.locator('#quick-dialog').evaluate(d=>d.open));
                 await page.keyboard.press('Escape');
                 await page.locator('#cal-today').click();
                 assert((await page.locator('#cal-result').textContent()).trim());
-                await page.locator('#idioma').click();
+                await headerAction(page,'#idioma');
                 assert((await page.locator('html').getAttribute('lang')).startsWith('en'));
-                await page.locator('#tema').click();
+                await headerAction(page,'#tema');
                 const first=await page.locator('html').getAttribute('data-theme');
-                await page.locator('#tema').click();
+                await headerAction(page,'#tema');
                 const second=await page.locator('html').getAttribute('data-theme');
                 assert.notEqual(first,second);
-                if(second!=='light') await page.locator('#tema').click();
+                if(second!=='light') await headerAction(page,'#tema');
                 assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
                 for(const season of ['11,26','11,31']){
                   assert.equal(await page.locator('#previa option[value="'+season+'"]').count(),1,`Missing seasonal preview ${season}`);
@@ -131,7 +136,7 @@ jobs:
                 assert(overflow<=1,`Horizontal overflow at ${width}: ${overflow}`);
                 await checkNewYearPanel(page,width,"light");
                 await page.screenshot({path:`screenshots/newyear-light-${width}.png`,fullPage:true,animations:'disabled'});
-                await page.locator('#tema').click();
+                await headerAction(page,'#tema');
                 assert.notEqual(await page.locator('html').getAttribute('data-theme'),'light');
                 assert(await page.locator('#ny-countdown').isVisible());
                 assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,`Dark overflow at ${width}`);
@@ -151,7 +156,7 @@ jobs:
                 await motion.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
                 await motion.locator('#ny-countdown .ny-clock').waitFor({state:'visible'});
                 for(const theme of ['light','dark']){
-                  if(theme==='dark')await motion.locator('#tema').click();
+                  if(theme==='dark')await headerAction(motion,'#tema');
                   assert.equal(await motion.locator('html').getAttribute('data-theme'),theme);
                   await motion.locator('#ny-countdown .ny-cinema').waitFor({state:'visible'});
                   assert.equal(await motion.locator('#ny-countdown .ny-cinema video').getAttribute('src'),'./assets/Fogos%20editado.mp4');
@@ -219,12 +224,74 @@ jobs:
                 await root.locator('h1').waitFor();
                 assert.equal(await root.getAttribute('data-executed'),'yes');
                 assert.equal(await root.getAttribute('data-isolated'),'yes');
-                const link=frame.locator('..').locator('a.preview-overlay');
+                const link=frame.locator('../..').locator('a.preview-overlay');
                 assert.equal(await link.getAttribute('href'),await frame.getAttribute('src'));
                 assert.equal(await link.getAttribute('target'),'_blank');
                 assert((await link.getAttribute('rel')).split(/\s+/).includes('noopener'));
               }
               await previews.close();
+              // Verify compact previews and navigation in both themes; no overlay intersects the frame.
+              for(const width of [320,375,390,768,1024,1440,1920,2560]){
+                for(const theme of ['light','dark']){
+                  const layout=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+                  await layout.addInitScript(theme=>{if(window.top!==window)return;localStorage.setItem('tema',theme);localStorage.setItem('enfeites','0')},theme);
+                  await layout.route('https://**/*',route=>route.request().resourceType()==='document'?route.fulfill({contentType:'text/html',body:'<h1>Preview fixture</h1>'}):route.abort());
+                  await layout.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                  const menu=layout.locator('#mobile-menu'),nav=layout.locator('#site-nav'),header=layout.locator('body>header');
+                  if(width<=900){
+                    assert(await menu.isVisible());
+                    assert(!(await nav.isVisible()));
+                    assert((await header.boundingBox()).height<=65);
+                    await menu.click();
+                    assert(await nav.isVisible());
+                    assert.equal(await menu.getAttribute('aria-expanded'),'true');
+                    await layout.screenshot({path:`screenshots/menu-${theme}-${width}.png`});
+                    await layout.keyboard.press('Escape');
+                    assert(!(await nav.isVisible()));
+                    assert(await menu.evaluate(e=>e===document.activeElement));
+                    await menu.click();
+                    await nav.locator('a[href="#projetos"]').click();
+                    assert(!(await nav.isVisible()));
+                  }else{assert(!(await menu.isVisible()));assert(await nav.isVisible())}
+                  const cards=layout.locator('#projetos .project-card');
+                  for(let i=0;i<3;i++){
+                    const card=cards.nth(i);
+                    await card.scrollIntoViewIfNeeded();
+                    const bounds=await card.evaluate(c=>{
+                      const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
+                      return {card:box(c),viewport:box(c.querySelector('.preview-viewport')),frame:box(c.querySelector('iframe')),link:box(c.querySelector('.preview-overlay')),body:box(c.querySelector('.project-body')),buttons:[...c.querySelectorAll('.project-body .btn')].map(box)};
+                    });
+                    assert(bounds.link.y>=bounds.viewport.bottom-1,'Demo link overlaps preview');
+                    assert(bounds.body.y>=bounds.link.bottom-1,'Demo link overlaps project body');
+                    assert(Math.abs(bounds.frame.width-bounds.viewport.width)<1,'Frame width does not fit');
+                    assert(Math.abs(bounds.frame.height-bounds.viewport.height)<1,'Frame height does not fit');
+                    assert(bounds.link.height>=44,'Demo link touch target too small');
+                    assert(bounds.buttons.every(b=>b.height>=44&&b.x>=bounds.card.x&&b.right<=bounds.card.right+1),'Action clipped');
+                    assert(bounds.buttons[0].right<=bounds.buttons[1].x+1||bounds.buttons[0].bottom<=bounds.buttons[1].y+1,'Actions overlap');
+                    if(width<=760)assert(bounds.viewport.height<=251,'Mobile preview too tall');
+                  }
+                  assert(await layout.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);
+                  await layout.locator('#projetos .grade').screenshot({path:`screenshots/project-layout-${theme}-${width}.png`});
+                  console.log({width,theme,projectLayout:'verified',menu:'verified'});
+                  await layout.close();
+                }
+              }
+              // Live screenshots, separate from deterministic layout/security checks.
+              for(const width of [390,1440]){
+                const live=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                await live.addInitScript(()=>{if(window.top!==window)return;localStorage.setItem('enfeites','0')});
+                await live.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                const cards=live.locator('#projetos .project-card');
+                for(let i=0;i<3;i++){
+                  const card=cards.nth(i);
+                  await card.scrollIntoViewIfNeeded();
+                  try{await card.locator('iframe').contentFrame().locator('body').waitFor({timeout:15000})}
+                  catch(error){console.warn('Live project unavailable',width,i,error.message)}
+                  await card.screenshot({path:`screenshots/live-project-${width}-${i}.png`});
+                }
+                await live.close();
+              }
+
               const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
               await dates.route('https://**/*',route=>route.abort());
               for(const [iso,visible,clock] of [
@@ -245,11 +312,11 @@ jobs:
               await dates.clock.setFixedTime(new Date('2026-12-28T15:00:00Z'));
               await dates.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
               await dates.locator('#ny-countdown').waitFor({state:'visible'});
-              await dates.locator('#modo').click();
+              await headerAction(dates,'#modo');
               await dates.locator('#ny-countdown').waitFor({state:'hidden'});
               assert(await dates.locator('#sobre h1').isVisible());
               assert(await dates.locator('#projetos').isVisible());
-              await dates.locator('#modo').click();
+              await headerAction(dates,'#modo');
               await dates.locator('#ny-countdown').waitFor({state:'visible'});
               for(const mode of ['avatar','foto']){
                 await dates.locator('#perfil-modo').selectOption(mode);
@@ -270,9 +337,9 @@ jobs:
               assert.equal(await dates.locator('#newyear-sky').isVisible(),false);
               assert.equal(await dates.locator('#ny-countdown .ny-sparks').isVisible(),false);
               assert.equal(await dates.locator('#ny-film').isVisible(),false);
-              await dates.locator('#modo').click();
+              await headerAction(dates,'#modo');
               await dates.locator('#ny-countdown').waitFor({state:'hidden'});
-              await dates.locator('#modo').click();
+              await headerAction(dates,'#modo');
               await dates.locator('#ny-countdown .ny-clock').waitFor({state:'visible'});
               await dates.close();
             }finally{await browser.close()}
@@ -286,3 +353,4 @@ jobs:
           path: screenshots/
           if-no-files-found: warn
           retention-days: 7
+
