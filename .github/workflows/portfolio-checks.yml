@@ -276,22 +276,33 @@ jobs:
                   await layout.close();
                 }
               }
-              // Live screenshots, separate from deterministic layout/security checks.
+              // Live screenshots: wait for real project assets and entrance animations.
               for(const width of [390,1440]){
-                const live=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
-                await live.addInitScript(()=>{if(window.top!==window)return;localStorage.setItem('enfeites','0')});
-                await live.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
-                const cards=live.locator('#projetos .project-card');
-                for(let i=0;i<3;i++){
-                  const card=cards.nth(i);
-                  await card.scrollIntoViewIfNeeded();
-                  try{await card.locator('iframe').contentFrame().locator('body').waitFor({timeout:15000})}
-                  catch(error){console.warn('Live project unavailable',width,i,error.message)}
-                  await card.screenshot({path:`screenshots/live-project-${width}-${i}.png`});
+                for(const theme of ['light','dark']){
+                  const live=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+                  await live.addInitScript(theme=>{if(window.top!==window)return;localStorage.setItem('enfeites','0');localStorage.setItem('tema',theme)},theme);
+                  await live.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});
+                  const cards=live.locator('#projetos .project-card');
+                  for(let i=0;i<3;i++){
+                    const card=cards.nth(i);
+                    await card.scrollIntoViewIfNeeded();
+                    try{
+                      const iframe=card.locator('iframe');
+                      await iframe.contentFrame().locator('body').waitFor({timeout:15000});
+                      const frame=await (await iframe.elementHandle()).contentFrame();
+                      await frame.waitForFunction(()=>{
+                        const pic=document.querySelector('picture[data-anime]');
+                        if(pic){const img=pic.querySelector('img');return Number(getComputedStyle(pic).opacity)>.98&&img.complete&&img.naturalWidth>0}
+                        const images=[...document.images].filter(img=>img.getBoundingClientRect().top<innerHeight);
+                        return images.length>0&&images.every(img=>img.complete&&img.naturalWidth>0);
+                      },null,{timeout:15000});
+                      console.log({width,theme,liveProject:i,rendered:true});
+                    }catch(error){console.warn('Live project not visually ready',width,theme,i,error.message)}
+                    await card.screenshot({path:`screenshots/live-project-${theme}-${width}-${i}.png`});
+                  }
+                  await live.close();
                 }
-                await live.close();
               }
-
               const dates=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'});
               await dates.route('https://**/*',route=>route.abort());
               for(const [iso,visible,clock] of [
